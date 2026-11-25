@@ -14,8 +14,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/style.css?v=13">
+    <link rel="stylesheet" href="css/pages.css?v=14">
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="detail-page project-detail-page">
@@ -100,6 +100,15 @@
             </div>
         </section>
 
+        <!-- Experience Transition (ditampilkan jika proyek memiliki narasi transisi) -->
+        <section class="detail-section" id="pdTransitionSection" hidden>
+            <div class="pd-transition-card">
+                <span class="section-label">// Experience Transition</span>
+                <blockquote class="pd-transition-quote" id="pdTransitionQuote"></blockquote>
+                <p class="pd-body-text" id="pdTransitionText"></p>
+            </div>
+        </section>
+
         <!-- Key Features & Tech Stack -->
         <section class="detail-section">
             <div class="pd-story-grid">
@@ -112,6 +121,11 @@
                     <span class="section-label">// Stack</span>
                     <h2 class="section-heading">Technologies Used</h2>
                     <div class="highlight-tags pd-tags" id="pdTags"></div>
+                    <div id="pdContributionWrap" hidden style="margin-top: 32px;">
+                        <span class="section-label" id="pdContributionLabel">// Role &amp; Impact</span>
+                        <h2 class="section-heading" id="pdContributionTitle">My Contribution</h2>
+                        <ul class="pd-feature-list" id="pdContributions"></ul>
+                    </div>
                 </div>
             </div>
         </section>
@@ -160,8 +174,8 @@
         </div>
     </footer>
 
-    <script src="js/projects-data.js"></script>
-    <script src="js/project-detail.js"></script>
+    <script src="js/projects-data.js?v=4"></script>
+    <script src="js/project-detail.js?v=3"></script>
     <script src="js/word-reveal.js"></script>
     <script src="js/ui-polish.js"></script>
 </body>

@@ -2,6 +2,12 @@
 (function () {
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    if (document.documentElement.classList.contains('portal-arriving')) {
+        setTimeout(() => {
+            document.documentElement.classList.remove('portal-arriving');
+        }, 850);
+    }
+
     /* ============================================
        0. DARK MODE TOGGLE (with localStorage)
        ============================================ */

@@ -14,15 +14,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/pages.css">
-    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="css/style.css?v=13">
+    <link rel="stylesheet" href="css/pages.css?v=13">
+    <script>
+        document.documentElement.classList.add('js');
+        try {
+            if (sessionStorage.getItem('portoPortalArrival') === '1') {
+                sessionStorage.removeItem('portoPortalArrival');
+                document.documentElement.classList.add('portal-arriving');
+            }
+        } catch (e) {}
+    </script>
 </head>
 <body class="detail-page projects-page">
 
     <!-- Back Navigation -->
     <nav class="detail-nav">
-        <a href="index.html#project" class="back-link">
+        <a href="index.html?skip3d=1" class="back-link" onclick="try{sessionStorage.setItem('portoEntered3D','1');sessionStorage.setItem('portoReturnView','home');}catch(e){}">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -87,6 +95,7 @@
             <div class="project-filters" role="tablist" aria-label="Project Categories">
                 <span class="project-filter-item"><button class="project-filter active" data-filter="all" role="tab" aria-selected="true">All</button></span>
                 <span class="project-filter-item"><button class="project-filter" data-filter="xr" role="tab" aria-selected="false">XR &amp; Immersive</button></span>
+                <span class="project-filter-item"><button class="project-filter" data-filter="installation" role="tab" aria-selected="false">Creative Installation</button></span>
                 <span class="project-filter-item"><button class="project-filter" data-filter="game" role="tab" aria-selected="false">Game Development</button></span>
             </div>
 
@@ -143,6 +152,42 @@
                         </div>
                     </div>
                 
+                    </div>
+                </article>
+
+                <article class="project-object" data-category="installation" data-project-id="ruang-jeda" role="link" tabindex="0">
+                    <div class="project-object-inner">
+                        <div class="project-object-media gradient-3">
+                            <img src="Asset/RuangJeda/1.png" alt="Ruang Jeda — Poster Interaktif Berbasis IoT" loading="lazy" decoding="async" style="object-position: center 22%;">
+                        </div>
+                    <span class="project-object-year">2026</span>
+                    <span class="project-object-category">Creative Installation</span>
+                    <div class="project-object-info">
+                        <h3>Ruang Jeda</h3>
+                        <p>Poster interaktif berbasis IoT untuk refleksi diri dan pencatatan tingkat stres mahasiswa lewat kartu NFC, afirmasi audio, serta pendamping AI.</p>
+                        <div class="project-object-tags">
+                            <span>ESP32-S3</span><span>NFC / RFID</span><span>Supabase</span><span>Gemini AI</span>
+                        </div>
+                    </div>
+
+                    </div>
+                </article>
+
+                <article class="project-object" data-category="installation" data-project-id="see-the-sea" role="link" tabindex="0">
+                    <div class="project-object-inner">
+                        <div class="project-object-media gradient-1">
+                            <img src="Asset/SeeTheSea/1.png" alt="See The Sea — Interactive Ocean Experience" loading="lazy" decoding="async">
+                        </div>
+                    <span class="project-object-year">2026</span>
+                    <span class="project-object-category">Creative Installation</span>
+                    <div class="project-object-info">
+                        <h3>See The Sea</h3>
+                        <p>Instalasi projection mapping interaktif berbasis gestur tangan menggunakan Unity, Kinect, dan MediaPipe untuk membersihkan sampah laut dan menjelajahi lima zona kedalaman samudra.</p>
+                        <div class="project-object-tags">
+                            <span>Unity</span><span>Kinect</span><span>MediaPipe</span><span>Projection Mapping</span>
+                        </div>
+                    </div>
+
                     </div>
                 </article>
 
@@ -437,7 +482,7 @@
 
     <script src="js/projects.js"></script>
     <script src="js/word-reveal.js"></script>
-    <script src="js/ui-polish.js"></script>
+    <script src="js/ui-polish.js?v=12"></script>
 
 </body>
 </html>

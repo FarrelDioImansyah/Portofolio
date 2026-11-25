@@ -379,4 +379,20 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
+
+    // Putar ulang animasi hero & word reveal saat masuk dari Portal Monitor 3D
+    window.addEventListener('portfolio:entered', (e) => {
+        const targetId = (e && e.detail && e.detail.view) || '';
+        const targetViewEl = (targetId && document.querySelector(`.page-view[data-view="${targetId}"]`))
+            || document.querySelector('.page-view.active');
+        if (!targetViewEl) return;
+
+        resetWordReveal(targetViewEl);
+        if (targetViewEl.classList.contains('active')) {
+            targetViewEl.classList.remove('active');
+            void targetViewEl.offsetWidth;
+            targetViewEl.classList.add('active');
+        }
+        triggerWordReveal(targetViewEl);
+    });
 });

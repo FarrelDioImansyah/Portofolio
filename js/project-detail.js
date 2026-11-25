@@ -17,12 +17,12 @@
     };
 
     setText('pdNavLabel', '// ' + project.title);
-    setText('pdMetaLabel', '// ' + project.category + ' \u2022 ' + project.year);
+    setText('pdMetaLabel', '// ' + (project.metaLabel || project.category) + ' \u2022 ' + project.year);
     setText('pdSummary', project.summary);
     setText('pdWindowUrl', project.url);
     setText('pdRole', project.role);
     setText('pdCategory', project.category);
-    setText('pdTimeline', project.year + ' \u2022 ' + project.timeline);
+    setText('pdTimeline', (project.timeline && project.timeline !== project.year) ? (project.year + ' \u2022 ' + project.timeline) : project.year);
     setText('pdStatus', project.status);
     setText('pdOverview', project.overview);
     setText('pdSolution', project.solution);
@@ -72,6 +72,9 @@
     if (liveBtn) {
         if (project.liveUrl && project.liveUrl !== '#') {
             liveBtn.href = project.liveUrl;
+            if (project.liveLabel) {
+                liveBtn.textContent = project.liveLabel;
+            }
         } else {
             liveBtn.hidden = true;
         }
@@ -193,6 +196,27 @@
             span.textContent = tag;
             tagsEl.appendChild(span);
         });
+    }
+
+    const contribWrap = document.getElementById('pdContributionWrap');
+    const contribEl = document.getElementById('pdContributions');
+    if (contribWrap && contribEl && Array.isArray(project.contributions) && project.contributions.length > 0) {
+        if (project.extraSectionLabel) setText('pdContributionLabel', project.extraSectionLabel);
+        if (project.extraSectionTitle) setText('pdContributionTitle', project.extraSectionTitle);
+        contribEl.textContent = '';
+        project.contributions.forEach(function (item) {
+            const li = document.createElement('li');
+            li.textContent = item;
+            contribEl.appendChild(li);
+        });
+        contribWrap.hidden = false;
+    }
+
+    const transitionSection = document.getElementById('pdTransitionSection');
+    if (transitionSection && project.transition) {
+        setText('pdTransitionQuote', project.transition.quote || '');
+        setText('pdTransitionText', project.transition.text || '');
+        transitionSection.hidden = false;
     }
 
     /* Next / Prev navigation */

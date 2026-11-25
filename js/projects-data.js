@@ -113,6 +113,106 @@ window.PROJECTS_DATA = {
         repoUrl: 'https://github.com/FarrelDioImansyah/website-projection-mapping-for-immersive-fiesta',
         unityRepoUrl: 'https://github.com/FarrelDioImansyah/Projection-Mapping-Immersive-fiesta'
     },
+    'ruang-jeda': {
+        id: 'ruang-jeda',
+        title: 'Ruang Jeda',
+        em: 'Jeda',
+        titlePrefix: 'Ruang',
+        metaLabel: 'Interactive Media & Creative Technology',
+        category: 'Creative Installation • Interactive Media • IoT • AI Integration',
+        year: '2026',
+        role: 'Embedded Systems Developer — Tim 5 Orang',
+        timeline: '2026',
+        status: 'Functional Prototype',
+        url: 'youtu.be/vzohyGcFAKo',
+        gradient: 'gradient-3',
+        thumbnail: 'Asset/RuangJeda/1.png',
+        youtubeUrl: 'https://www.youtube.com/embed/vzohyGcFAKo',
+        gallery: [
+            'Asset/RuangJeda/1.png',
+            'Asset/RuangJeda/6.png',
+            'Asset/RuangJeda/7.png',
+            'Asset/RuangJeda/8.png',
+            'Asset/RuangJeda/4.jpg',
+            'Asset/RuangJeda/5.jpg',
+            'Asset/RuangJeda/2.jpg',
+            'Asset/RuangJeda/3.jpg'
+        ],
+        icon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="12" y="12" width="24" height="24" rx="4"/><path d="M19 12V7M29 12V7M19 41v-5M29 41v-5M12 19H7M12 29H7M41 19h-5M41 29h-5" stroke-linecap="round"/><path d="M20 26a5 5 0 018-4M22 29a2.5 2.5 0 014-2" stroke-linecap="round"/></svg>',
+        summary: 'Poster interaktif berbasis IoT yang membantu mahasiswa melakukan refleksi diri dan mencatat perubahan tingkat stres melalui kartu NFC, dilengkapi afirmasi audio serta pendamping digital berbasis AI.',
+        overview: 'Ruang Jeda merupakan media interaktif yang menggabungkan poster fisik dengan teknologi digital sebagai sarana refleksi diri. Pengguna dapat mencatat perubahan tingkat stres berdasarkan persepsi pribadi melalui kartu NFC, kemudian menerima respons berupa afirmasi audio dan pendampingan digital.',
+        solution: 'Dikembangkan menggunakan ESP32-S3 sebagai mikrokontroler utama dan RFID-RC522 untuk membaca kartu NFC. Sistem mengolah perubahan skor stres dalam rentang 0–10 dan menyimpan data pengguna melalui Supabase. Integrasi bot Telegram dan Gemini API memungkinkan pengguna mendapatkan panduan, menjawab pertanyaan reflektif, serta melakukan percakapan dengan AI.',
+        features: [
+            'Interaksi poster fisik menggunakan kartu NFC Stres dan Jeda.',
+            'Identifikasi pengguna melalui pemindaian KTM.',
+            'Pencatatan dan pembaruan tingkat stres secara real-time.',
+            'Afirmasi audio berdasarkan tingkat stres melalui speaker.',
+            'Bot Telegram untuk panduan dan evaluasi pengguna.',
+            'AI Gemini sebagai pendamping percakapan untuk refleksi diri.'
+        ],
+        tags: ['ESP32-S3', 'RFID-RC522', 'C++', 'Supabase', 'Telegram Bot API', 'Gemini API', 'DFPlayer Mini'],
+        contributions: [
+            'Pemrograman mikrokontroler ESP32-S3.',
+            'Integrasi sistem perangkat keras dengan perangkat seluler.',
+            'Implementasi komunikasi dan pertukaran data antara perangkat dan layanan digital.'
+        ],
+        liveUrl: 'https://youtu.be/vzohyGcFAKo',
+        liveLabel: 'Watch Video',
+        repoUrl: '#'
+    },
+    'see-the-sea': {
+        id: 'see-the-sea',
+        title: 'See The Sea — Interactive Ocean Experience',
+        em: 'Interactive Ocean Experience',
+        titlePrefix: 'See The Sea —',
+        metaLabel: 'Interactive Projection Mapping • Creative Technology',
+        category: 'Interactive Projection Mapping • Creative Installation • Gesture Interaction',
+        year: '2026',
+        role: 'Unity & Gesture Interaction Developer',
+        timeline: '2026',
+        status: 'Concept Development',
+        url: 'youtu.be/n0sxy1WSaEQ',
+        gradient: 'gradient-1',
+        thumbnail: 'Asset/SeeTheSea/1.png',
+        youtubeUrl: 'https://www.youtube.com/embed/n0sxy1WSaEQ',
+        gallery: [
+            'Asset/SeeTheSea/1.png',
+            'Asset/SeeTheSea/2.png',
+            'Asset/SeeTheSea/3.png',
+            'Asset/SeeTheSea/4.png',
+            'Asset/SeeTheSea/5.png',
+            'Asset/SeeTheSea/6.png',
+            'Asset/SeeTheSea/7.png'
+        ],
+        icon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 19c4-4 8-4 12 0s8 4 12 0 8-4 12 0M6 27c4-4 8-4 12 0s8 4 12 0 8-4 12 0M6 35c4-4 8-4 12 0s8 4 12 0 8-4 12 0" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        summary: 'Instalasi projection mapping interaktif berbasis gestur tangan yang mengajak pengguna membersihkan sampah laut dan menjelajahi ekosistem bawah laut. Menggabungkan visualisasi proyeksi lingkungan laut, interaksi tanpa controller, serta informasi edukatif mengenai sampah dan kehidupan laut.',
+        overview: 'Proyek ini menghadirkan pengalaman instalasi projection mapping eksplorasi laut dalam dua bagian yang saling terhubung. Pengguna terlebih dahulu diajak membersihkan sampah di permukaan Samudra Pasifik melalui interaksi gestur tangan. Setelah seluruh sampah berhasil dibersihkan, pengguna akan menyelam menuju berbagai zona kedalaman laut untuk mengenal ekosistem dan makhluk hidup di dalamnya sebagai media edukasi mengenai pencemaran laut dan keanekaragaman hayati bawah laut.',
+        solution: 'Pengalaman dimulai dari lobby dengan kamera top view. Pengguna mengangkat tangan untuk memulai permainan dan memasuki area permukaan laut. Sampah berukuran kecil dapat dihilangkan dengan satu sentuhan, sedangkan sampah besar membutuhkan interaksi yang lebih lama — setiap sampah menampilkan informasi asal, jenis, waktu penguraian, dan tingkat bahayanya. Setelah seluruh sampah dibersihkan, cahaya matahari menembus air dan kamera perlahan menyelam menuju eksplorasi laut dalam.',
+        features: [
+            'Gesture-Based Interaction — Menggunakan gerakan tangan untuk memulai permainan, membersihkan sampah, dan berinteraksi dengan objek tanpa controller.',
+            'Interactive Waste Information — Menampilkan informasi sampah berdasarkan jenis, asal wilayah (Sulawesi, Maluku, dan Papua), waktu penguraian, serta tingkat bahayanya.',
+            'Dynamic Ocean Environment — Sampah yang disentuh menghilang dengan efek gelembung atau kilauan, disertai suara dan perubahan kejernihan air.',
+            'Deep Sea Exploration — Eksplorasi lima zona kedalaman laut: Sunlight (0–200 m), Twilight (200–1.000 m), Midnight (1.000–4.000 m), Abyssal (4.000–6.000 m), dan Hadal Zone (6.000–11.000 m).',
+            'Hand-Based Light Interaction — Tangan pengguna berfungsi sebagai sumber cahaya untuk menerangi lingkungan ketika semakin dalam.',
+            'Interactive Marine Life — Makhluk laut dan objek bawah air dapat disentuh untuk menampilkan informasi edukatif.',
+            'Deep-Sea Pollution Awareness — Menampilkan keberadaan sampah plastik yang telah mencapai kedalaman laut tertentu.'
+        ],
+        tags: ['Unity', 'C#', 'Kinect', 'MediaPipe', 'Projection Mapping', 'Gesture Interaction'],
+        extraSectionLabel: '// Interaction System',
+        extraSectionTitle: 'System Breakdown',
+        contributions: [
+            'Unity — Main software, pengembangan visual projection mapping, sistem interaksi, UI, dan transisi antarscene.',
+            'Kinect + MediaPipe — Pelacakan gerakan dan gestur tangan pengguna secara real-time.',
+            'Unity + MediaPipe — Integrasi interaksi cahaya dan sampah pada proyeksi dengan visualisasi pengguna.'
+        ],
+        transition: {
+            quote: '“Sekarang, lihat apa yang kamu jaga...”',
+            text: 'Setelah sampah terakhir menghilang, cahaya matahari menembus permukaan laut dan kamera perlahan menyelam — menghubungkan aktivitas membersihkan laut dengan eksplorasi ekosistem bawah laut sebagai satu pengalaman yang berkesinambungan.'
+        },
+        liveUrl: 'https://youtu.be/n0sxy1WSaEQ',
+        liveLabel: 'Watch Video',
+        repoUrl: 'https://github.com/FarrelDioImansyah/seethesea'
+    },
     'tari-topeng-kembar': {
         id: 'tari-topeng-kembar',
         title: 'Asal Usul Tari Topeng Kembar dari Lumajang',

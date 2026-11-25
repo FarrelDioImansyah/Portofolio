@@ -14,9 +14,98 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=14">
+    <style>
+        html.skip-3d-entry .env3d-overlay { display: none !important; }
+        html.skip-3d-entry .btn-return-3d { opacity: 1 !important; visibility: visible !important; transform: none !important; transition: none !important; }
+    </style>
+    <script>
+        (function () {
+            try {
+                var hasSkipParam = (window.location.search || '').indexOf('skip3d=1') !== -1;
+                var navEntries = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+                var navType = navEntries.length ? navEntries[0].type : '';
+                var entered = sessionStorage.getItem('portoEntered3D') === '1';
+                var fromSubpage = /\/(projects|about|contact|project-detail)(\.html)?/i.test(document.referrer || '');
+                if (hasSkipParam || (navType !== 'reload' && (entered || fromSubpage || navType === 'back_forward'))) {
+                    document.documentElement.classList.add('skip-3d-entry');
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body data-page="home">
+
+    <!-- ====== FULLSCREEN 3D GRASS ENVIRONMENT (Gateway to Portfolio) ====== -->
+    <div class="env3d-overlay" id="env3d-overlay">
+        <div class="env3d-canvas" id="env3d-canvas"></div>
+
+        <!-- Header in 3D Mode -->
+        <header class="env3d-header">
+            <span class="env3d-brand">Farrel Dio</span>
+        </header>
+
+        <!-- Fullscreen 3D Loading Screen -->
+        <div class="env3d-loader" id="env3dLoader" role="status" aria-live="polite">
+            <div class="env3d-loader-grid" aria-hidden="true"></div>
+            <div class="env3d-loader-content">
+                <div class="env3d-loader-emblem" aria-hidden="true">
+                    <span class="loader-ring loader-ring-outer"></span>
+                    <span class="loader-ring loader-ring-inner"></span>
+                    <svg class="loader-cube-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <div class="env3d-loader-brand">Dio's Creative Space</div>
+                <div class="env3d-loader-bar-wrap">
+                    <div class="env3d-loader-bar" id="env3dLoaderBar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Monitor Portal Transition (World 1 -> World 2) -->
+    <div class="portal-transition" id="portalTransition" aria-hidden="true">
+        <div class="portal-bloom" id="portalBloom"></div>
+        <div class="portal-wash" id="portalWash"></div>
+        <div class="portal-scanlines" aria-hidden="true"></div>
+        <div class="portal-message" id="portalMessage">
+            <p class="portal-title">
+                <span class="portal-title-text">Welcome to the other side</span><span class="portal-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+            </p>
+            <span class="portal-line" aria-hidden="true"></span>
+        </div>
+    </div>
+
+    <!-- Floating Button to Return to 3D Space (Visible inside portfolio) -->
+    <button type="button" class="btn-return-3d" id="btnReturn3D" aria-label="Return to 3D Space">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+    </button>
+
+    <!-- Floating Music Indicator Pill (Visible in 3D Space & Portfolio) -->
+    <div class="music-pill" id="musicPill" role="region" aria-label="Background Music Controls">
+        <button type="button" class="music-pill-toggle" id="musicToggleBtn" aria-label="Play or pause background music" aria-pressed="false">
+            <span class="music-eq" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span class="music-pill-label" id="musicPillLabel">Music · 1/5</span>
+        </button>
+        <span class="music-pill-sep" aria-hidden="true"></span>
+        <button type="button" class="music-pill-next" id="musicNextBtn" aria-label="Next track" title="Next track">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 4.8v14.4c0 .7.8 1.1 1.4.7l10.2-7.2c.5-.3.5-1.1 0-1.4L6.4 4.1C5.8 3.7 5 4.1 5 4.8zM18 4h2v16h-2V4z"/>
+            </svg>
+        </button>
+    </div>
 
     <!-- Mobile Sticky Navigation (<= 860px) -->
     <header class="mobile-nav" id="mobileNav">
@@ -148,7 +237,10 @@
 
     </div>
 
-    <script src="js/main.js"></script>
-    <script src="js/ui-polish.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="js/main.js?v=12"></script>
+    <script src="js/ui-polish.js?v=12"></script>
+    <script src="js/workspace-3d.js?v=16"></script>
 </body>
 </html>

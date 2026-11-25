@@ -38,10 +38,10 @@ body.detail-page ~ html {
     align-items: center;
     justify-content: space-between;
     padding: 20px clamp(32px, 6vw, 100px);
-    background: rgba(248, 248, 248, 0.85);
+    background: var(--nav-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    border-bottom: 1px solid rgba(var(--slate-rgb), 0.06);
     animation: navSlideDown 0.5s var(--ease-wheel) both;
 }
 
@@ -200,7 +200,7 @@ body.detail-page ~ html {
 .stat-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
-    border-color: rgba(37, 53, 59, 0.15);
+    border-color: rgba(var(--slate-rgb), 0.18);
 }
 
 .stat-number {
@@ -244,7 +244,7 @@ body.detail-page ~ html {
     color: var(--white);
     border-color: var(--slate);
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(37, 53, 59, 0.15);
+    box-shadow: 0 6px 16px rgba(var(--slate-rgb), 0.15);
 }
 
 /* ============================================
@@ -282,7 +282,7 @@ body.detail-page ~ html {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: var(--slate);
+    background: var(--accent-sage);
     border: 3px solid var(--bg);
     box-shadow: 0 0 0 2px var(--slate);
 }
@@ -407,7 +407,7 @@ body.detail-page ~ html {
     font-size: 18px;
     font-weight: 600;
     color: var(--white);
-    background: rgba(37, 53, 59, 0.92);
+    background: rgba(34, 54, 50, 0.92);
     border-bottom-right-radius: 12px;
     transition: opacity 0.3s ease;
 }
@@ -450,7 +450,7 @@ body.detail-page ~ html {
     gap: 12px;
     padding: 34px;
     text-align: center;
-    background: linear-gradient(180deg, rgba(37, 53, 59, 0.82) 0%, rgba(37, 53, 59, 0.96) 100%);
+    background: linear-gradient(180deg, rgba(34, 54, 50, 0.84) 0%, rgba(24, 40, 37, 0.96) 100%);
     opacity: 0;
     transition: opacity 0.35s ease;
 }
@@ -493,7 +493,7 @@ body.detail-page ~ html {
     border-radius: 999px;
 }
 
-.gradient-1 { background: linear-gradient(135deg, #25353B, #3a5a66); }
+.gradient-1 { background: linear-gradient(135deg, #223632, #3B5C54); }
 .gradient-2 { background: linear-gradient(135deg, #2d4a3e, #4a7a6a); }
 .gradient-3 { background: linear-gradient(135deg, #3b2d4a, #6a4a7a); }
 .gradient-4 { background: linear-gradient(135deg, #4a3b2d, #7a6a4a); }
@@ -519,7 +519,7 @@ body.detail-page ~ html {
     font-weight: 500;
     color: var(--slate);
     background: var(--white);
-    border: 1px solid rgba(37, 53, 59, 0.18);
+    border: 1px solid rgba(var(--slate-rgb), 0.18);
     border-radius: 8px;
     padding: 11px 24px;
     cursor: pointer;
@@ -527,7 +527,7 @@ body.detail-page ~ html {
 }
 
 .project-filter:hover {
-    background: rgba(37, 53, 59, 0.06);
+    background: rgba(var(--slate-rgb), 0.06);
 }
 
 .project-filter.active {
@@ -547,7 +547,8 @@ body.detail-page ~ html {
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--slate);
-    background: rgba(37, 53, 59, 0.08);
+    background: rgba(108, 145, 116, 0.14);
+    border: 1px solid rgba(108, 145, 116, 0.22);
     padding: 6px 14px;
     border-radius: 999px;
     margin-bottom: 14px;
@@ -582,7 +583,7 @@ body.detail-page ~ html {
     align-items: center;
     gap: 8px;
     padding: 12px 16px;
-    background: #F1F2F2;
+    background: var(--surface-bar);
     border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
@@ -639,7 +640,7 @@ body.detail-page ~ html {
     background: var(--slate);
     color: var(--white);
     border-radius: 14px;
-    box-shadow: 0 18px 40px rgba(37, 53, 59, 0.28);
+    box-shadow: 0 18px 40px rgba(var(--slate-rgb), 0.26);
     transition: transform 0.45s var(--ease-wheel);
 }
 
@@ -687,7 +688,7 @@ body.detail-page ~ html {
     font-size: 13px;
     font-weight: 500;
     color: var(--slate);
-    background: rgba(37, 53, 59, 0.07);
+    background: rgba(var(--slate-rgb), 0.07);
     border-radius: 8px;
 }
 
@@ -765,7 +766,7 @@ body.detail-page ~ html {
 .form-group input:focus,
 .form-group textarea:focus {
     border-color: var(--slate);
-    box-shadow: 0 0 0 3px rgba(37, 53, 59, 0.08);
+    box-shadow: 0 0 0 3px rgba(108, 145, 116, 0.16);
 }
 
 .form-group input::placeholder,
@@ -806,7 +807,7 @@ body.detail-page ~ html {
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: rgba(37, 53, 59, 0.06);
+    background: rgba(108, 145, 116, 0.13);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -866,7 +867,7 @@ body.detail-page ~ html {
     color: var(--white);
     border-color: var(--slate);
     transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(37, 53, 59, 0.2);
+    box-shadow: 0 6px 16px rgba(var(--slate-rgb), 0.2);
 }
 
 /* ============================================
@@ -1341,6 +1342,23 @@ html.js .project-object.is-visible:hover {
     margin-bottom: 0;
 }
 
+.pd-transition-card {
+    background: var(--white);
+    border: 1px solid rgba(var(--slate-rgb), 0.1);
+    border-left: 3px solid var(--accent-sage);
+    border-radius: 16px;
+    padding: 26px 30px;
+}
+
+.pd-transition-quote {
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--slate);
+    line-height: 1.4;
+    margin: 6px 0 10px;
+}
+
 /* Documentation Gallery */
 .pd-gallery-grid {
     display: grid;
@@ -1370,7 +1388,7 @@ html.js .project-object.is-visible:hover {
 
 .pd-gallery-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(37, 53, 59, 0.14);
+    box-shadow: 0 14px 30px rgba(var(--slate-rgb), 0.14);
     border-color: var(--slate);
 }
 
@@ -1491,7 +1509,7 @@ html.js .project-object.is-visible:hover {
 
 .pd-pager-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 32px rgba(37, 53, 59, 0.08);
+    box-shadow: 0 14px 32px rgba(var(--slate-rgb), 0.08);
     border-color: var(--slate);
 }
 
@@ -1532,7 +1550,7 @@ html.js .project-object.is-visible:hover {
 
 .award-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 16px 36px rgba(37, 53, 59, 0.1);
+    box-shadow: 0 16px 36px rgba(var(--slate-rgb), 0.1);
     border-color: var(--slate);
 }
 
@@ -1584,7 +1602,7 @@ html.js .project-object.is-visible:hover {
 .gallery-filter {
     padding: 8px 18px;
     border-radius: 999px;
-    border: 1px solid rgba(37, 53, 59, 0.16);
+    border: 1px solid rgba(var(--slate-rgb), 0.16);
     background: transparent;
     color: var(--slate);
     font-family: inherit;
@@ -1671,7 +1689,7 @@ html.js .project-object.is-visible:hover {
 
 .gallery-item:hover .gallery-play-badge {
     transform: scale(1.1);
-    background: rgba(37, 53, 59, 0.92);
+    background: rgba(34, 54, 50, 0.92);
 }
 
 .gallery-item:hover {
@@ -1887,8 +1905,8 @@ html.js .project-object.is-visible:hover {
 
 .gallery-modal-story {
     padding: 12px 16px;
-    border-left: 3px solid var(--slate);
-    background: rgba(37, 53, 59, 0.045);
+    border-left: 3px solid var(--accent-sage);
+    background: rgba(var(--slate-rgb), 0.045);
     border-radius: 0 10px 10px 0;
     margin-bottom: 16px;
 }
@@ -1923,7 +1941,7 @@ html.js .project-object.is-visible:hover {
 .gallery-modal-tools span {
     padding: 5px 12px;
     border-radius: 999px;
-    background: rgba(37, 53, 59, 0.08);
+    background: rgba(var(--slate-rgb), 0.08);
     color: var(--slate);
     font-size: 12px;
     font-weight: 500;
@@ -2115,7 +2133,7 @@ html.js .project-object.is-visible:hover {
 .community-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
-    border-color: rgba(37, 53, 59, 0.25);
+    border-color: rgba(var(--slate-rgb), 0.25);
 }
 
 .focus-index,
