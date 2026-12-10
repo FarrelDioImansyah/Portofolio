@@ -780,6 +780,87 @@ body.detail-page ~ html {
     gap: 8px;
 }
 
+.contact-form button[disabled] {
+    opacity: 0.68;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.contact-status {
+    margin-top: 4px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    border: 1px solid rgba(var(--slate-rgb), 0.14);
+    background: rgba(var(--slate-rgb), 0.05);
+    color: var(--slate);
+}
+
+.contact-status.is-success {
+    background: rgba(61, 122, 91, 0.11);
+    border-color: rgba(61, 122, 91, 0.34);
+    color: #24573D;
+}
+
+.contact-status.is-error {
+    background: rgba(196, 77, 68, 0.1);
+    border-color: rgba(196, 77, 68, 0.32);
+    color: #922F28;
+}
+
+.contact-status a {
+    color: inherit;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .contact-status.is-success {
+    background: rgba(140, 196, 158, 0.14);
+    border-color: rgba(140, 196, 158, 0.35);
+    color: #A8DDB9;
+}
+
+[data-theme="dark"] .contact-status.is-error {
+    background: rgba(235, 118, 108, 0.14);
+    border-color: rgba(235, 118, 108, 0.35);
+    color: #F4A59E;
+}
+
+.wa-quick-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(61, 122, 91, 0.34);
+    background: rgba(61, 122, 91, 0.1);
+    color: #24573D !important;
+    font-size: 12px !important;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.wa-quick-btn:hover {
+    background: #2E6A4C;
+    border-color: #2E6A4C;
+    color: #FFFDF9 !important;
+    transform: translateY(-1px);
+}
+
+[data-theme="dark"] .wa-quick-btn {
+    border-color: rgba(140, 196, 158, 0.34);
+    background: rgba(140, 196, 158, 0.12);
+    color: #8CC49E !important;
+}
+
+[data-theme="dark"] .wa-quick-btn:hover {
+    background: #8CC49E;
+    border-color: #8CC49E;
+    color: #0E1526 !important;
+}
+
 /* Contact Info */
 .contact-info {
     display: flex;

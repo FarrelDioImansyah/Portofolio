@@ -1,4 +1,4 @@
-/* Render data detail project berdasarkan query ?id=... */
+/* Render data detail project berdasarkan query ?id=... dengan dukungan EN / ID */
 (function () {
     const dataMap = window.PROJECTS_DATA || {};
     const keys = Object.keys(dataMap);
@@ -9,33 +9,25 @@
     const activeId = (requestedId && dataMap[requestedId]) ? requestedId : keys[0];
     const project = dataMap[activeId];
 
-    document.title = project.title + ' | Farrel Dio Imansyah';
+    const i18n = window.PortfolioI18n || null;
+    const t = function (key, fallback) {
+        return i18n ? i18n.t(key, fallback) : (fallback || key);
+    };
+
+    function getLocalizedProject(item, lang) {
+        const useEn = (lang === 'en') && item && item.en;
+        return useEn ? Object.assign({}, item, item.en) : item;
+    }
+
+    let currentLang = i18n ? i18n.getLang() : 'id';
+    let activeTitle = getLocalizedProject(project, currentLang).title;
 
     const setText = function (id, value) {
         const el = document.getElementById(id);
         if (el) el.textContent = value;
     };
 
-    setText('pdNavLabel', '// ' + project.title);
-    setText('pdMetaLabel', '// ' + (project.metaLabel || project.category) + ' \u2022 ' + project.year);
-    setText('pdSummary', project.summary);
-    setText('pdWindowUrl', project.url);
-    setText('pdRole', project.role);
-    setText('pdCategory', project.category);
-    setText('pdTimeline', (project.timeline && project.timeline !== project.year) ? (project.year + ' \u2022 ' + project.timeline) : project.year);
-    setText('pdStatus', project.status);
-    setText('pdOverview', project.overview);
-    setText('pdSolution', project.solution);
-
-    const titleEl = document.getElementById('pdTitle');
-    if (titleEl) {
-        titleEl.textContent = '';
-        titleEl.appendChild(document.createTextNode(project.titlePrefix + ' '));
-        const em = document.createElement('em');
-        em.textContent = project.em;
-        titleEl.appendChild(em);
-    }
-
+    /* Visual Showcase (initialized once so iframe does not reload on lang toggle) */
     const screenEl = document.getElementById('pdWindowScreen');
     if (screenEl) {
         if (project.youtubeUrl) {
@@ -43,7 +35,7 @@
             screenEl.textContent = '';
             const iframe = document.createElement('iframe');
             iframe.src = project.youtubeUrl;
-            iframe.title = project.title + ' Video Demo';
+            iframe.title = activeTitle + ' Video Demo';
             iframe.loading = 'lazy';
             iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
             iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -54,7 +46,7 @@
             screenEl.textContent = '';
             const img = document.createElement('img');
             img.src = project.thumbnail;
-            img.alt = project.title;
+            img.alt = activeTitle;
             img.loading = 'lazy';
             screenEl.appendChild(img);
         } else {
@@ -66,39 +58,17 @@
         }
     }
 
-    const liveBtn = document.getElementById('pdLiveBtn');
-    const repoBtn = document.getElementById('pdRepoBtn');
-    const unityRepoBtn = document.getElementById('pdUnityRepoBtn');
-    if (liveBtn) {
-        if (project.liveUrl && project.liveUrl !== '#') {
-            liveBtn.href = project.liveUrl;
-            if (project.liveLabel) {
-                liveBtn.textContent = project.liveLabel;
-            }
-        } else {
-            liveBtn.hidden = true;
-        }
-    }
-    if (repoBtn) {
-        if (project.repoUrl && project.repoUrl !== '#') {
-            repoBtn.href = project.repoUrl;
-            if (project.unityRepoUrl && project.unityRepoUrl !== '#') {
-                repoBtn.textContent = 'GitHub (Website)';
-            }
-        } else {
-            repoBtn.hidden = true;
-        }
-    }
-    if (unityRepoBtn) {
-        if (project.unityRepoUrl && project.unityRepoUrl !== '#') {
-            unityRepoBtn.href = project.unityRepoUrl;
-            unityRepoBtn.hidden = false;
-        } else {
-            unityRepoBtn.hidden = true;
-        }
+    const tagsEl = document.getElementById('pdTags');
+    if (tagsEl) {
+        tagsEl.textContent = '';
+        project.tags.forEach(function (tag) {
+            const span = document.createElement('span');
+            span.textContent = tag;
+            tagsEl.appendChild(span);
+        });
     }
 
-    /* Documentation Gallery & Lightbox */
+    /* Documentation Gallery & Lightbox (initialized once) */
     const gallerySection = document.getElementById('pdGallerySection');
     const galleryGrid = document.getElementById('pdGalleryGrid');
     const lightbox = document.getElementById('pdLightbox');
@@ -107,22 +77,23 @@
     const lightboxClose = document.getElementById('pdLightboxClose');
     const lightboxPrev = document.getElementById('pdLightboxPrev');
     const lightboxNext = document.getElementById('pdLightboxNext');
+    let currentPhotoIndex = 0;
+
+    const updateLightbox = function (index) {
+        if (!Array.isArray(project.gallery) || project.gallery.length === 0) return;
+        currentPhotoIndex = (index + project.gallery.length) % project.gallery.length;
+        if (lightboxImg) {
+            lightboxImg.src = project.gallery[currentPhotoIndex];
+            lightboxImg.alt = activeTitle + ' Documentation ' + (currentPhotoIndex + 1);
+        }
+        if (lightboxCaption) {
+            lightboxCaption.textContent = activeTitle + ' — ' + (currentPhotoIndex + 1) + ' / ' + project.gallery.length;
+        }
+    };
 
     if (gallerySection && galleryGrid && Array.isArray(project.gallery) && project.gallery.length > 0) {
         gallerySection.hidden = false;
         galleryGrid.textContent = '';
-        let currentPhotoIndex = 0;
-
-        const updateLightbox = function (index) {
-            currentPhotoIndex = (index + project.gallery.length) % project.gallery.length;
-            if (lightboxImg) {
-                lightboxImg.src = project.gallery[currentPhotoIndex];
-                lightboxImg.alt = project.title + ' Documentation ' + (currentPhotoIndex + 1);
-            }
-            if (lightboxCaption) {
-                lightboxCaption.textContent = project.title + ' — ' + (currentPhotoIndex + 1) + ' / ' + project.gallery.length;
-            }
-        };
 
         const openLightbox = function (index) {
             if (!lightbox) return;
@@ -147,7 +118,7 @@
 
             const img = document.createElement('img');
             img.src = src;
-            img.alt = project.title + ' Documentation ' + (index + 1);
+            img.alt = activeTitle + ' Documentation ' + (index + 1);
             img.loading = 'lazy';
 
             const badge = document.createElement('span');
@@ -178,56 +149,123 @@
         });
     }
 
-    const featuresEl = document.getElementById('pdFeatures');
-    if (featuresEl) {
-        featuresEl.textContent = '';
-        project.features.forEach(function (feat) {
-            const li = document.createElement('li');
-            li.textContent = feat;
-            featuresEl.appendChild(li);
-        });
-    }
-
-    const tagsEl = document.getElementById('pdTags');
-    if (tagsEl) {
-        tagsEl.textContent = '';
-        project.tags.forEach(function (tag) {
-            const span = document.createElement('span');
-            span.textContent = tag;
-            tagsEl.appendChild(span);
-        });
-    }
-
-    const contribWrap = document.getElementById('pdContributionWrap');
-    const contribEl = document.getElementById('pdContributions');
-    if (contribWrap && contribEl && Array.isArray(project.contributions) && project.contributions.length > 0) {
-        if (project.extraSectionLabel) setText('pdContributionLabel', project.extraSectionLabel);
-        if (project.extraSectionTitle) setText('pdContributionTitle', project.extraSectionTitle);
-        contribEl.textContent = '';
-        project.contributions.forEach(function (item) {
-            const li = document.createElement('li');
-            li.textContent = item;
-            contribEl.appendChild(li);
-        });
-        contribWrap.hidden = false;
-    }
-
-    const transitionSection = document.getElementById('pdTransitionSection');
-    if (transitionSection && project.transition) {
-        setText('pdTransitionQuote', project.transition.quote || '');
-        setText('pdTransitionText', project.transition.text || '');
-        transitionSection.hidden = false;
-    }
-
-    /* Next / Prev navigation */
     const currentIndex = keys.indexOf(activeId);
     const prevKey = keys[(currentIndex - 1 + keys.length) % keys.length];
     const nextKey = keys[(currentIndex + 1) % keys.length];
-
     const prevLink = document.getElementById('pdPrevLink');
     const nextLink = document.getElementById('pdNextLink');
     if (prevLink) prevLink.href = 'project-detail.html?id=' + encodeURIComponent(prevKey);
     if (nextLink) nextLink.href = 'project-detail.html?id=' + encodeURIComponent(nextKey);
-    setText('pdPrevTitle', dataMap[prevKey].title);
-    setText('pdNextTitle', dataMap[nextKey].title);
+
+    function renderProjectText(lang) {
+        currentLang = (lang === 'id') ? 'id' : 'en';
+        const localized = getLocalizedProject(project, currentLang);
+        activeTitle = localized.title;
+
+        document.title = localized.title + ' | Farrel Dio Imansyah';
+
+        setText('pdNavLabel', '// ' + localized.title);
+        setText('pdMetaLabel', '// ' + (localized.metaLabel || localized.category) + ' \u2022 ' + localized.year);
+        setText('pdSummary', localized.summary);
+        setText('pdWindowUrl', localized.url);
+        setText('pdRole', localized.role);
+        setText('pdCategory', localized.category);
+        setText('pdTimeline', (localized.timeline && localized.timeline !== localized.year) ? (localized.year + ' \u2022 ' + localized.timeline) : localized.year);
+        setText('pdStatus', localized.status);
+        setText('pdOverview', localized.overview);
+        setText('pdSolution', localized.solution);
+
+        const titleEl = document.getElementById('pdTitle');
+        if (titleEl) {
+            titleEl.textContent = '';
+            titleEl.appendChild(document.createTextNode(localized.titlePrefix + ' '));
+            const em = document.createElement('em');
+            em.textContent = localized.em;
+            titleEl.appendChild(em);
+        }
+
+        const liveBtn = document.getElementById('pdLiveBtn');
+        const repoBtn = document.getElementById('pdRepoBtn');
+        const unityRepoBtn = document.getElementById('pdUnityRepoBtn');
+        if (liveBtn) {
+            if (localized.liveUrl && localized.liveUrl !== '#') {
+                liveBtn.href = localized.liveUrl;
+                liveBtn.textContent = localized.liveLabel || t('pd.livePreview', 'Live Preview');
+                liveBtn.hidden = false;
+            } else {
+                liveBtn.hidden = true;
+            }
+        }
+        if (repoBtn) {
+            if (localized.repoUrl && localized.repoUrl !== '#') {
+                repoBtn.href = localized.repoUrl;
+                if (localized.unityRepoUrl && localized.unityRepoUrl !== '#') {
+                    repoBtn.textContent = t('pd.webRepo', 'GitHub (Website)');
+                } else {
+                    repoBtn.textContent = t('pd.sourceCode', 'Source Code');
+                }
+                repoBtn.hidden = false;
+            } else {
+                repoBtn.hidden = true;
+            }
+        }
+        if (unityRepoBtn) {
+            if (localized.unityRepoUrl && localized.unityRepoUrl !== '#') {
+                unityRepoBtn.href = localized.unityRepoUrl;
+                unityRepoBtn.textContent = t('pd.unityRepo', 'GitHub (Unity)');
+                unityRepoBtn.hidden = false;
+            } else {
+                unityRepoBtn.hidden = true;
+            }
+        }
+
+        const featuresEl = document.getElementById('pdFeatures');
+        if (featuresEl) {
+            featuresEl.textContent = '';
+            localized.features.forEach(function (feat) {
+                const li = document.createElement('li');
+                li.textContent = feat;
+                featuresEl.appendChild(li);
+            });
+        }
+
+        const contribWrap = document.getElementById('pdContributionWrap');
+        const contribEl = document.getElementById('pdContributions');
+        if (contribWrap && contribEl && Array.isArray(localized.contributions) && localized.contributions.length > 0) {
+            setText('pdContributionLabel', localized.extraSectionLabel || t('pd.contribLabel', '// Role & Impact'));
+            setText('pdContributionTitle', localized.extraSectionTitle || t('pd.contribHeading', 'My Contribution'));
+            contribEl.textContent = '';
+            localized.contributions.forEach(function (item) {
+                const li = document.createElement('li');
+                li.textContent = item;
+                contribEl.appendChild(li);
+            });
+            contribWrap.hidden = false;
+        } else if (contribWrap) {
+            contribWrap.hidden = true;
+        }
+
+        const transitionSection = document.getElementById('pdTransitionSection');
+        if (transitionSection && localized.transition) {
+            setText('pdTransitionQuote', localized.transition.quote || '');
+            setText('pdTransitionText', localized.transition.text || '');
+            transitionSection.hidden = false;
+        }
+
+        const prevLocalized = getLocalizedProject(dataMap[prevKey], currentLang);
+        const nextLocalized = getLocalizedProject(dataMap[nextKey], currentLang);
+        setText('pdPrevTitle', prevLocalized.title);
+        setText('pdNextTitle', nextLocalized.title);
+
+        if (lightbox && !lightbox.hidden) {
+            updateLightbox(currentPhotoIndex);
+        }
+    }
+
+    renderProjectText(currentLang);
+
+    window.addEventListener('portfolio:langchange', function (e) {
+        const nextLang = (e && e.detail && e.detail.lang) || (i18n ? i18n.getLang() : 'en');
+        renderProjectText(nextLang);
+    });
 })();

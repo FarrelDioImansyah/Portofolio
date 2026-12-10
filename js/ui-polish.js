@@ -1,6 +1,8 @@
-/* UI Polish: Dark Mode Toggle, Scroll Progress Bar, Back-to-Top, Copy Email & Subtle Interactive Cursor */
+/* UI Polish: Dark Mode Toggle, EN/ID Language Toggle, Quick CV Pill, Scroll Progress Bar, Back-to-Top & Copy Email */
 (function () {
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const i18n = window.PortfolioI18n || null;
+    const t = (key, fallback) => (i18n ? i18n.t(key, fallback) : (fallback || key));
 
     if (document.documentElement.classList.contains('portal-arriving')) {
         setTimeout(() => {
@@ -9,7 +11,7 @@
     }
 
     /* ============================================
-       0. DARK MODE TOGGLE (with localStorage)
+       0. DARK MODE, LANGUAGE & QUICK CV CONTROLS
        ============================================ */
     const THEME_KEY = 'portfolio-theme';
     const rootEl = document.documentElement;
@@ -20,6 +22,44 @@
 
     const sunSvg = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
     const moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+    const cvSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+
+    const cvPill = document.createElement('a');
+    cvPill.className = 'nav-cv-pill';
+    cvPill.href = 'Asset/CV%20Creative%20Tech_Dio.pdf';
+    cvPill.setAttribute('download', 'CV_Farrel_Dio_Imansyah.pdf');
+    cvPill.target = '_blank';
+    cvPill.rel = 'noopener';
+    cvPill.innerHTML = cvSvg + '<span class="nav-cv-label">' + t('nav.cv', 'CV') + '</span>';
+    cvPill.setAttribute('aria-label', t('nav.cvAria', 'Download CV'));
+    cvPill.setAttribute('title', t('nav.cvAria', 'Download CV'));
+
+    const langBtn = document.createElement('button');
+    langBtn.type = 'button';
+    langBtn.className = 'lang-toggle-btn';
+    langBtn.innerHTML = '<span class="lang-opt" data-lang="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang="id">ID</span>';
+
+    function syncLangButton() {
+        const lang = i18n ? i18n.getLang() : 'en';
+        langBtn.querySelectorAll('.lang-opt').forEach(opt => {
+            opt.classList.toggle('is-active', opt.getAttribute('data-lang') === lang);
+        });
+        const label = lang === 'en' ? 'Switch language to Indonesian' : 'Ganti bahasa ke Inggris';
+        langBtn.setAttribute('aria-label', label);
+        langBtn.setAttribute('title', label);
+        cvPill.setAttribute('aria-label', t('nav.cvAria', 'Download CV'));
+        cvPill.setAttribute('title', t('nav.cvAria', 'Download CV'));
+        const cvLabel = cvPill.querySelector('.nav-cv-label');
+        if (cvLabel) cvLabel.textContent = t('nav.cv', 'CV');
+    }
+
+    langBtn.addEventListener('click', () => {
+        if (i18n) {
+            i18n.toggleLang();
+        }
+    });
+    window.addEventListener('portfolio:langchange', syncLangButton);
+    syncLangButton();
 
     const themeBtn = document.createElement('button');
     themeBtn.type = 'button';
@@ -51,13 +91,23 @@
         if (navLabel) {
             rightGroup.appendChild(navLabel);
         }
+        rightGroup.appendChild(cvPill);
+        rightGroup.appendChild(langBtn);
         rightGroup.appendChild(themeBtn);
         detailNav.appendChild(rightGroup);
     } else if (mobileNav && window.innerWidth <= 860) {
-        mobileNav.appendChild(themeBtn);
+        const mobileActions = document.createElement('div');
+        mobileActions.className = 'mobile-nav-actions';
+        mobileActions.appendChild(langBtn);
+        mobileActions.appendChild(themeBtn);
+        mobileNav.appendChild(mobileActions);
     } else {
-        themeBtn.classList.add('theme-toggle-floating');
-        document.body.appendChild(themeBtn);
+        const floatingControls = document.createElement('div');
+        floatingControls.className = 'floating-top-controls';
+        floatingControls.appendChild(cvPill);
+        floatingControls.appendChild(langBtn);
+        floatingControls.appendChild(themeBtn);
+        document.body.appendChild(floatingControls);
     }
 
     /* ============================================
@@ -114,14 +164,12 @@
             if (!email) return;
 
             const showCopied = () => {
-                const prevText = btn.dataset.defaultLabel || btn.textContent;
-                btn.dataset.defaultLabel = prevText;
-                btn.textContent = 'Copied \u2713';
+                btn.textContent = t('btn.copied', 'Copied \u2713');
                 btn.classList.add('is-copied');
                 clearTimeout(btn._copyTimer);
                 btn._copyTimer = setTimeout(() => {
-                    btn.textContent = prevText;
                     btn.classList.remove('is-copied');
+                    btn.textContent = t('btn.copy', 'Copy');
                 }, 2000);
             };
 
@@ -149,96 +197,5 @@
             // ignore
         }
         document.body.removeChild(ta);
-    }
-
-    /* ============================================
-       3. SUBTLE INTERACTIVE CURSOR (Desktop only)
-       ============================================ */
-    const hasFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (hasFinePointer && !prefersReducedMotion) {
-        const dot = document.createElement('div');
-        dot.className = 'custom-cursor-dot';
-        dot.setAttribute('aria-hidden', 'true');
-
-        const ring = document.createElement('div');
-        ring.className = 'custom-cursor-ring';
-        ring.setAttribute('aria-hidden', 'true');
-
-        document.body.appendChild(dot);
-        document.body.appendChild(ring);
-
-        let targetX = -100;
-        let targetY = -100;
-        let ringX = -100;
-        let ringY = -100;
-        let visible = false;
-        let rafId = null;
-        let cachedZoom = 1;
-
-        function updateZoomScale() {
-            const z = parseFloat(window.getComputedStyle(document.documentElement).zoom);
-            cachedZoom = Number.isFinite(z) && z > 0 ? z : 1;
-        }
-        updateZoomScale();
-        window.addEventListener('resize', updateZoomScale, { passive: true });
-
-        const interactiveSelector = 'a, button, [role="button"], [role="link"], .wheel-item, .project-object, .gallery-item, .pd-gallery-card, input, textarea';
-
-        function renderRing() {
-            rafId = null;
-            if (!visible) return;
-            const dx = targetX - ringX;
-            const dy = targetY - ringY;
-            if (Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25) {
-                ringX = targetX;
-                ringY = targetY;
-                ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-                return;
-            }
-            ringX += dx * 0.18;
-            ringY += dy * 0.18;
-            ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-            rafId = requestAnimationFrame(renderRing);
-        }
-
-        function scheduleRing() {
-            if (!rafId && visible) {
-                rafId = requestAnimationFrame(renderRing);
-            }
-        }
-
-        window.addEventListener('mousemove', (e) => {
-            targetX = e.clientX / cachedZoom;
-            targetY = e.clientY / cachedZoom;
-
-            if (!visible) {
-                ringX = targetX;
-                ringY = targetY;
-                visible = true;
-                dot.classList.add('is-active');
-                ring.classList.add('is-active');
-                ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-            }
-
-            dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
-
-            const hovered = e.target && e.target.closest ? e.target.closest(interactiveSelector) : null;
-            ring.classList.toggle('is-hovering', Boolean(hovered));
-            dot.classList.toggle('is-hovering', Boolean(hovered));
-            scheduleRing();
-        }, { passive: true });
-
-        document.addEventListener('mouseleave', () => {
-            visible = false;
-            dot.classList.remove('is-active');
-            ring.classList.remove('is-active');
-            if (rafId) {
-                cancelAnimationFrame(rafId);
-                rafId = null;
-            }
-        });
-
-        window.addEventListener('mousedown', () => ring.classList.add('is-pressed'));
-        window.addEventListener('mouseup', () => ring.classList.remove('is-pressed'));
     }
 })();

@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=14">
+    <link rel="stylesheet" href="css/style.css?v=18">
     <style>
         html.skip-3d-entry .env3d-overlay { display: none !important; }
         html.skip-3d-entry .btn-return-3d { opacity: 1 !important; visibility: visible !important; transform: none !important; transition: none !important; }
@@ -22,12 +22,13 @@
     <script>
         (function () {
             try {
+                var isMobileEntry = (window.innerWidth <= 860) || Boolean(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
                 var hasSkipParam = (window.location.search || '').indexOf('skip3d=1') !== -1;
                 var navEntries = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
                 var navType = navEntries.length ? navEntries[0].type : '';
                 var entered = sessionStorage.getItem('portoEntered3D') === '1';
                 var fromSubpage = /\/(projects|about|contact|project-detail)(\.html)?/i.test(document.referrer || '');
-                if (hasSkipParam || (navType !== 'reload' && (entered || fromSubpage || navType === 'back_forward'))) {
+                if (isMobileEntry || hasSkipParam || (navType !== 'reload' && (entered || fromSubpage || navType === 'back_forward'))) {
                     document.documentElement.classList.add('skip-3d-entry');
                 }
             } catch (e) {}
@@ -44,6 +45,15 @@
         <header class="env3d-header">
             <span class="env3d-brand">Farrel Dio</span>
         </header>
+
+        <!-- Direct Enter Portfolio Button (visible during loading & 3D exploration) -->
+        <button type="button" class="env3d-skip-btn" id="btnSkip3D" aria-label="See Project">
+            <span data-i18n="home.skip3d">See Project</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </button>
 
         <!-- Fullscreen 3D Loading Screen -->
         <div class="env3d-loader" id="env3dLoader" role="status" aria-live="polite">
@@ -73,7 +83,7 @@
         <div class="portal-scanlines" aria-hidden="true"></div>
         <div class="portal-message" id="portalMessage">
             <p class="portal-title">
-                <span class="portal-title-text">Welcome to the other side</span><span class="portal-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+                <span class="portal-title-text" data-i18n="home.portalTitle">Welcome to the other side</span><span class="portal-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
             </p>
             <span class="portal-line" aria-hidden="true"></span>
         </div>
@@ -111,10 +121,10 @@
     <header class="mobile-nav" id="mobileNav">
         <a href="#home" class="mobile-brand">Farrel Dio</a>
         <nav class="mobile-menu" aria-label="Mobile Navigation">
-            <a href="#profile" class="mobile-menu-link" data-target="profile">Profile</a>
-            <a href="#home" class="mobile-menu-link active" data-target="home">Home</a>
-            <a href="#project" class="mobile-menu-link" data-target="project">Project</a>
-            <a href="#contact" class="mobile-menu-link" data-target="contact">Contact</a>
+            <a href="#profile" class="mobile-menu-link" data-target="profile" data-i18n="home.mobile.profile">Profile</a>
+            <a href="#home" class="mobile-menu-link active" data-target="home" data-i18n="home.mobile.home">Home</a>
+            <a href="#project" class="mobile-menu-link" data-target="project" data-i18n="home.mobile.project">Project</a>
+            <a href="#contact" class="mobile-menu-link" data-target="contact" data-i18n="home.mobile.contact">Contact</a>
         </nav>
     </header>
 
@@ -128,14 +138,14 @@
                         <img src="Asset/cv.png" alt="Farrel Dio Imansyah">
                     </div>
                     <div class="profile-info">
-                        <h1 class="profile-heading">
+                        <h1 class="profile-heading" data-i18n-html="home.profile.headingHtml">
                             <span class="underline-word">A little</span>
                             <span>about</span>
                             <span class="underline-word">me.</span>
                         </h1>
-                        <p class="profile-desc" data-word-reveal>Discover my background, experiences, and creative journey.</p>
+                        <p class="profile-desc" data-word-reveal data-i18n="home.profile.desc">Discover my background, experiences, and creative journey.</p>
                         <div class="btn-group">
-                            <a href="about.html" class="ui-btn ui-btn-primary profile-btn">Learn More</a>
+                            <a href="about.html" class="ui-btn ui-btn-primary profile-btn" data-i18n="home.profile.cta">Learn More</a>
                         </div>
                     </div>
                 </div>
@@ -153,11 +163,11 @@
                             </svg>
                             <div class="quote-line"></div>
                         </div>
-                        <p class="quote-text" data-word-reveal>Hi, I'm Farrel — a Multimedia Engineering Technology student at PENS exploring the intersection of technology, software development, and visual creativity.</p>
+                        <p class="quote-text" data-word-reveal data-i18n="home.hero.quote">Hi, I'm Farrel — a Multimedia Engineering Technology student at PENS exploring the intersection of technology, software development, and visual creativity.</p>
                     </div>
                     <div class="btn-group">
-                        <a href="Asset/CV%20Creative%20Tech_Dio.pdf" download="CV_Farrel_Dio_Imansyah.pdf" target="_blank" rel="noopener" class="ui-btn ui-btn-primary">Download CV</a>
-                        <a href="#contact" class="ui-btn ui-btn-outline" data-nav-target="contact">Contact Me</a>
+                        <a href="Asset/CV%20Creative%20Tech_Dio.pdf" download="CV_Farrel_Dio_Imansyah.pdf" target="_blank" rel="noopener" class="ui-btn ui-btn-primary" data-i18n="home.hero.cv">Download CV</a>
+                        <a href="#contact" class="ui-btn ui-btn-outline" data-nav-target="contact" data-i18n="home.hero.contact">Contact Me</a>
                     </div>
                 </div>
             </section>
@@ -165,7 +175,7 @@
             <!-- ====== 2: PROJECT ====== -->
             <section class="page-view" id="project" data-view="project">
                 <div class="hero-block">
-                    <h1 class="hero-heading" data-word-reveal><span class="underline-word">Project</span></h1>
+                    <h1 class="hero-heading" data-word-reveal data-i18n-html="home.project.headingHtml"><span class="underline-word">Projects</span></h1>
                     <div class="quote-box">
                         <div class="quote-decorator" aria-hidden="true">
                             <svg class="quote-mark" viewBox="0 0 20 15" xmlns="http://www.w3.org/2000/svg">
@@ -173,10 +183,10 @@
                             </svg>
                             <div class="quote-line"></div>
                         </div>
-                        <p class="quote-text" data-word-reveal>A little story behind every craft — turning curiosity into code, experimentation into interactive experiences, and ideas into meaningful digital creations.</p>
+                        <p class="quote-text" data-word-reveal data-i18n="home.project.quote">A little story behind every craft — turning curiosity into code, experimentation into interactive experiences, and ideas into meaningful digital creations.</p>
                     </div>
                     <div class="btn-group">
-                        <a href="projects.html" class="ui-btn ui-btn-primary">See Project</a>
+                        <a href="projects.html" class="ui-btn ui-btn-primary" data-i18n="home.project.cta">See Projects</a>
                     </div>
                 </div>
             </section>
@@ -184,7 +194,7 @@
             <!-- ====== 3: CONTACT (Sesuai Desain & Permintaan: Tombol & Teks Animasi) ====== -->
             <section class="page-view" id="contact" data-view="contact">
                 <div class="hero-block">
-                    <h1 class="hero-heading" data-word-reveal><span class="underline-word">Contact</span></h1>
+                    <h1 class="hero-heading" data-word-reveal data-i18n-html="home.contact.headingHtml"><span class="underline-word">Contact</span></h1>
                     <div class="quote-box">
                         <div class="quote-decorator" aria-hidden="true">
                             <svg class="quote-mark" viewBox="0 0 20 15" xmlns="http://www.w3.org/2000/svg">
@@ -192,11 +202,11 @@
                             </svg>
                             <div class="quote-line"></div>
                         </div>
-                        <p class="quote-text" data-word-reveal>Have an inquiry, a project idea, or just want to connect? Feel free to reach out — I'd love to hear from you.</p>
+                        <p class="quote-text" data-word-reveal data-i18n="home.contact.quote">Have an inquiry, a project idea, or just want to connect? Feel free to reach out — I'd love to hear from you.</p>
                     </div>
                     <div class="btn-group">
-                        <a href="contact.html" class="ui-btn ui-btn-primary">Get In Touch</a>
-                        <a href="mailto:farel4574@gmail.com" class="ui-btn ui-btn-outline">Send Email</a>
+                        <a href="contact.html" class="ui-btn ui-btn-primary" data-i18n="home.contact.cta">Get In Touch</a>
+                        <a href="mailto:farel4574@gmail.com" class="ui-btn ui-btn-outline" data-i18n="home.contact.email">Send Email</a>
                     </div>
                 </div>
             </section>
@@ -239,8 +249,9 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="js/i18n.js?v=4"></script>
     <script src="js/main.js?v=12"></script>
-    <script src="js/ui-polish.js?v=12"></script>
-    <script src="js/workspace-3d.js?v=16"></script>
+    <script src="js/ui-polish.js?v=16"></script>
+    <script src="js/workspace-3d.js?v=22"></script>
 </body>
 </html>

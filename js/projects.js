@@ -182,18 +182,14 @@
             return visible.length > 0 ? visible : galleryItems;
         }
 
-        function renderGalleryModal(index) {
-            const visibleItems = getVisibleGalleryItems();
-            activeGalleryIndex = (index + visibleItems.length) % visibleItems.length;
-            const item = visibleItems[activeGalleryIndex];
+        function syncGalleryModalCopy(item) {
+            if (!item) return;
             const tag = item.dataset.galleryTag || '';
             const meta = item.dataset.galleryMeta || '';
             const title = item.dataset.galleryTitle || '';
             const desc = item.dataset.galleryDesc || '';
             const story = item.dataset.galleryStory || '';
             const tools = (item.dataset.galleryTools || '').split(',').map(t => t.trim()).filter(Boolean);
-            const type = item.dataset.galleryType || 'placeholder';
-            const src = item.dataset.gallerySrc || '';
 
             if (gmTag) gmTag.textContent = tag;
             if (gmMeta) gmMeta.textContent = meta;
@@ -217,6 +213,17 @@
                     gmTools.appendChild(span);
                 });
             }
+        }
+
+        function renderGalleryModal(index) {
+            const visibleItems = getVisibleGalleryItems();
+            activeGalleryIndex = (index + visibleItems.length) % visibleItems.length;
+            const item = visibleItems[activeGalleryIndex];
+            const title = item.dataset.galleryTitle || '';
+            const type = item.dataset.galleryType || 'placeholder';
+            const src = item.dataset.gallerySrc || '';
+
+            syncGalleryModalCopy(item);
 
             if (gmMedia) {
                 gmMedia.textContent = '';
@@ -318,6 +325,13 @@
             if (e.key === 'Escape') closeGalleryModal();
             else if (e.key === 'ArrowLeft') renderGalleryModal(activeGalleryIndex - 1);
             else if (e.key === 'ArrowRight') renderGalleryModal(activeGalleryIndex + 1);
+        });
+
+        window.addEventListener('portfolio:langchange', () => {
+            if (galleryModal.hidden) return;
+            const visibleItems = getVisibleGalleryItems();
+            const item = visibleItems[activeGalleryIndex];
+            syncGalleryModalCopy(item);
         });
     }
 })();

@@ -36,7 +36,25 @@ window.PROJECTS_DATA = {
         ],
         tags: ['Babylon.js', 'WebXR', 'Cannon.js', 'TypeScript', 'Blender'],
         liveUrl: 'https://putrasatriositumeang.met.student.pens.ac.id/Simpuyer/',
-        repoUrl: 'https://github.com/FarrelDioImansyah/Simpuyer'
+        repoUrl: 'https://github.com/FarrelDioImansyah/Simpuyer',
+        en: {
+            title: 'SIMPUYER / PharmLab VR',
+            em: '/ PharmLab VR',
+            titlePrefix: 'SIMPUYER',
+            category: 'XR & Immersive',
+            role: 'XR Developer — 4-Person Team',
+            timeline: '4 Months',
+            status: 'Flagship / Prototype',
+            summary: 'WebXR-based virtual pharmacy laboratory simulation enabling students to practice drug compounding procedures immersively, safely, and without chemical waste.',
+            overview: 'Pharmacy lab courses often face limited equipment, materials, and lab space, while procedural mistakes can be hazardous. SIMPUYER / PharmLab VR delivers a browser-accessible virtual lab so learners can repeat compounding drills safely at zero material cost.',
+            solution: 'Built with WebXR using Babylon.js for 3D rendering and Cannon.js for tool physics interactions. Each compounding step is validated in real time, with 3D lab equipment modeled in Blender to match real-world proportions.',
+            features: [
+                'Immersive 3D pharmacy lab running directly in the browser via WebXR',
+                'Physics-driven compounding tool interaction powered by Cannon.js',
+                'Real-time procedural step validation and error feedback',
+                'Repeatable training modules with zero chemical waste or safety risk'
+            ]
+        }
     },
     'petangan-wilangan': {
         id: 'petangan-wilangan',
@@ -73,7 +91,26 @@ window.PROJECTS_DATA = {
         tags: ['Unity', 'C#', 'Supabase', 'JavaScript', 'HTML', 'CSS', 'Media Art', 'Video Mapping'],
         liveUrl: 'https://petangan-wilangan.vercel.app/',
         repoUrl: 'https://github.com/FarrelDioImansyah/Aksara',
-        unityRepoUrl: 'https://github.com/FarrelDioImansyah/AksaraProjectionMapping'
+        unityRepoUrl: 'https://github.com/FarrelDioImansyah/AksaraProjectionMapping',
+        en: {
+            title: 'Petangan Wilangan',
+            em: 'Wilangan',
+            titlePrefix: 'Petangan',
+            category: 'XR & Immersive',
+            role: 'Unity & Web Developer — Story of Karana Collab',
+            timeline: 'Malpract Festival 2026',
+            status: 'Exhibited (300+ Visitors)',
+            summary: 'An interactive media art installation created with Story of Karana that adapts Javanese Petangan tradition through Unity, sound, visuals, and video mapping. Visitors enter their names to receive a Petangan interpretation revealing the symbolic "distance" carried within each name.',
+            overview: 'Petangan Wilangan draws from Javanese Petangan numerology and translates it into a participatory media art experience. Exhibited alongside Story of Karana at Malpract Festival, Sasana Krida Budaya UM (Oct 30 – Nov 1, 2026), the installation welcomed 300+ visitors submitting names through its companion web interface.',
+            solution: 'Co-developed the interactive Unity installation to process and project Javanese Petangan interpretations visually, alongside a companion website backed by Supabase to manage visitor entries and card states throughout the exhibition.',
+            features: [
+                'Interactive media art installation powered by Unity',
+                'Web-based visitor name submission integrated into the live installation',
+                'Supabase backend managing visitor records and interactive cards',
+                'Javanese Petangan interpretations translated into visual and audio responses',
+                'Handled 300+ active exhibition participants smoothly'
+            ]
+        }
     },
     'immersive-fiesta-vidmap': {
         id: 'immersive-fiesta-vidmap',
@@ -111,7 +148,26 @@ window.PROJECTS_DATA = {
         tags: ['Unity', 'C#', 'Supabase', 'JavaScript', 'HTML', 'CSS', 'Projection Mapping', 'Interactive Installation'],
         liveUrl: 'https://immersive-fiesta.vercel.app/',
         repoUrl: 'https://github.com/FarrelDioImansyah/website-projection-mapping-for-immersive-fiesta',
-        unityRepoUrl: 'https://github.com/FarrelDioImansyah/Projection-Mapping-Immersive-fiesta'
+        unityRepoUrl: 'https://github.com/FarrelDioImansyah/Projection-Mapping-Immersive-fiesta',
+        en: {
+            title: 'Interactive Projection Mapping Installation – Immersive Fiesta',
+            em: 'Immersive Fiesta',
+            titlePrefix: 'Projection Mapping –',
+            category: 'XR & Immersive',
+            role: 'Unity & Web Developer — TRM PENS',
+            timeline: 'Immersive Fiesta 2026',
+            status: 'Exhibited (100+ Visitors)',
+            summary: 'An interactive projection mapping installation built for Immersive Fiesta at TRM PENS. Combines Unity, an interactive web app, and Supabase so visitors can submit names, captions, and photos directly onto the live projection canvas.',
+            overview: 'Designed as a participatory bridge between visitors and spatial projection visuals. Guests submit names, captions, and photos via the installation website, where each submission goes through a moderation approval flow before appearing on screen. Exhibited at Immersive Fiesta 2026 (Sept 26, 2026, PENS Postgraduate Building) with 100+ visitors.',
+            solution: 'Developed in Unity to drive live projection mapping visuals, connected to Supabase for database, image storage, and moderation status flags synced with the companion web submission flow.',
+            features: [
+                'Unity-based interactive projection mapping installation',
+                'Companion website accepting visitor names, captions, and photos',
+                'Supabase integration for database records and cloud image storage',
+                'Moderation approval pipeline before content is projected live',
+                'Supported 100+ interactive visitor submissions at the exhibition'
+            ]
+        }
     },
     'ruang-jeda': {
         id: 'ruang-jeda',
@@ -158,7 +214,36 @@ window.PROJECTS_DATA = {
         ],
         liveUrl: 'https://youtu.be/vzohyGcFAKo',
         liveLabel: 'Watch Video',
-        repoUrl: '#'
+        repoUrl: '#',
+        en: {
+            title: 'Ruang Jeda',
+            em: 'Jeda',
+            titlePrefix: 'Ruang',
+            metaLabel: 'Interactive Media & Creative Technology',
+            category: 'Creative Installation • Interactive Media • IoT • AI Integration',
+            role: 'Embedded Systems Developer — 5-Person Team',
+            timeline: '2026',
+            status: 'Functional Prototype',
+            summary: 'An IoT-powered interactive poster that helps university students self-reflect and log stress-level shifts via NFC cards, paired with audio affirmations and an AI reflection companion.',
+            overview: 'Ruang Jeda blends a physical illustrated poster with connected digital technology as a personal reflection medium. Users tap Stress and Pause NFC cards to log perceived stress changes and receive soothing audio affirmations plus digital guidance.',
+            solution: 'Built around an ESP32-S3 microcontroller and RFID-RC522 NFC reader. The system tracks stress scores (0–10), stores user logs in Supabase, and connects with a Telegram bot and Gemini API for reflective prompts and AI-assisted check-ins.',
+            features: [
+                'Physical poster interaction using Stress and Pause NFC cards.',
+                'Student identification through campus ID (KTM) NFC scan.',
+                'Real-time stress level logging and score updates.',
+                'Tailored audio affirmations played via onboard speaker and DFPlayer Mini.',
+                'Telegram Bot integration for guided prompts and evaluation.',
+                'Gemini AI conversational companion for self-reflection.'
+            ],
+            extraSectionLabel: '// Role & Impact',
+            extraSectionTitle: 'My Contribution',
+            contributions: [
+                'Microcontroller programming on ESP32-S3 (C++).',
+                'Hardware-to-mobile system integration.',
+                'Real-time data exchange between embedded hardware and cloud digital services.'
+            ],
+            liveLabel: 'Watch Video'
+        }
     },
     'see-the-sea': {
         id: 'see-the-sea',
@@ -211,7 +296,128 @@ window.PROJECTS_DATA = {
         },
         liveUrl: 'https://youtu.be/n0sxy1WSaEQ',
         liveLabel: 'Watch Video',
-        repoUrl: 'https://github.com/FarrelDioImansyah/seethesea'
+        repoUrl: 'https://github.com/FarrelDioImansyah/seethesea',
+        en: {
+            title: 'See The Sea — Interactive Ocean Experience',
+            em: 'Interactive Ocean Experience',
+            titlePrefix: 'See The Sea —',
+            metaLabel: 'Interactive Projection Mapping • Creative Technology',
+            category: 'Interactive Projection Mapping • Creative Installation • Gesture Interaction',
+            role: 'Unity & Gesture Interaction Developer',
+            timeline: '2026',
+            status: 'Concept Development',
+            summary: 'A touchless gesture-based interactive projection mapping installation inviting participants to clean ocean plastic waste and dive across five deep-sea ecosystems with educational marine insights.',
+            overview: 'Designed in two connected acts: participants first clear surface plastic in the Pacific Ocean using hand gestures, then descend through five ocean depth zones to discover deep-sea habitats, marine life, and environmental impact.',
+            solution: 'Starts in a top-down lobby where raising a hand launches the experience. Small debris clears with a single touch while larger waste requires sustained hand contact, surfacing origin, material, decomposition time, and hazard data before sunlight pierces the water and transitions downward.',
+            features: [
+                'Gesture-Based Interaction — Touchless hand tracking to start, clean waste, and explore scenes without controllers.',
+                'Interactive Waste Information — Displays debris type, regional origin (Sulawesi, Maluku, Papua), decomposition time, and hazard level.',
+                'Dynamic Ocean Environment — Cleared debris dissolves with bubbles/sparkles, audio cues, and visibly clearer water.',
+                'Deep Sea Exploration — Descend through five ocean zones: Sunlight (0–200 m), Twilight (200–1,000 m), Midnight (1,000–4,000 m), Abyssal (4,000–6,000 m), and Hadal Zone (6,000–11,000 m).',
+                'Hand-Based Light Interaction — The participant\'s hand acts as a virtual flashlight illuminating the deep ocean.',
+                'Interactive Marine Life — Touch deep-sea creatures to trigger educational facts.',
+                'Deep-Sea Pollution Awareness — Highlights plastic waste sinking into deep ocean trenches.'
+            ],
+            extraSectionLabel: '// Interaction System',
+            extraSectionTitle: 'System Breakdown',
+            contributions: [
+                'Unity — Core application, projection mapping visuals, interaction systems, UI, and scene transitions.',
+                'Kinect + MediaPipe — Real-time human movement and hand-gesture tracking.',
+                'Unity + MediaPipe — Bridging hand-light and debris interactions with projection visuals.'
+            ],
+            transition: {
+                quote: '“Now, look at what you have protected...”',
+                text: 'Once the final piece of waste is cleared, sunlight breaks through the surface and the camera dives beneath the waves — linking conservation action directly to deep-sea wonder.'
+            },
+            liveLabel: 'Watch Video'
+        }
+    },
+    'smart-lighting': {
+        id: 'smart-lighting',
+        title: 'Smart Lighting Management',
+        em: 'Management',
+        titlePrefix: 'Smart Lighting',
+        metaLabel: 'IoT • Digital Twin • Unity Development',
+        category: 'Internet of Things • Digital Twin • Interactive 3D • Smart Environment',
+        year: '2026',
+        role: 'Unity Developer & Technical Team — Tim 5 Orang',
+        timeline: '2026',
+        status: 'Functional Prototype',
+        url: 'github.com/FarrelDioImansyah/digitaltwin_smartlighting',
+        gradient: 'gradient-1',
+        thumbnail: 'Asset/DigitalTwinSmarthLighting/2.png',
+        youtubeUrl: 'https://www.youtube.com/embed/zxx_3S9B2bQ',
+        gallery: [
+            'Asset/DigitalTwinSmarthLighting/1.png',
+            'Asset/DigitalTwinSmarthLighting/2.png',
+            'Asset/DigitalTwinSmarthLighting/3.png',
+            'Asset/DigitalTwinSmarthLighting/4.png',
+            'Asset/DigitalTwinSmarthLighting/5.png',
+            'Asset/DigitalTwinSmarthLighting/6.png',
+            'Asset/DigitalTwinSmarthLighting/7.png',
+            'Asset/DigitalTwinSmarthLighting/8.png',
+            'Asset/DigitalTwinSmarthLighting/9.png',
+            'Asset/DigitalTwinSmarthLighting/10.png',
+            'Asset/DigitalTwinSmarthLighting/11.png',
+            'Asset/DigitalTwinSmarthLighting/17.jpeg',
+            'Asset/DigitalTwinSmarthLighting/16.jpeg',
+            'Asset/DigitalTwinSmarthLighting/15.jpeg',
+            'Asset/DigitalTwinSmarthLighting/14.jpeg',
+            'Asset/DigitalTwinSmarthLighting/12.jpeg',
+            'Asset/DigitalTwinSmarthLighting/13.jpeg'
+        ],
+        icon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 34h12M20 39h8M17 29c-2.5-2.2-4-5.3-4-8.8a11 11 0 1122 0c0 3.5-1.5 6.6-4 8.8-.8.7-1.3 1.8-1.5 3h-11c-.2-1.2-.7-2.3-1.5-3z" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 4v3M7 20H4M44 20h-3M11.3 7.3l2.1 2.1M36.7 7.3l-2.1 2.1" stroke-linecap="round"/></svg>',
+        summary: 'Sistem pencahayaan pintar berbasis Internet of Things (IoT) yang mengintegrasikan maket fisik koridor Gedung SAW dan Pascasarjana PENS dengan lingkungan virtual 3D di Unity. Sistem memungkinkan pemantauan dan pengendalian lampu secara otomatis maupun manual melalui dashboard interaktif.',
+        overview: 'Smart Lighting Management merupakan sistem pengelolaan pencahayaan pada maket koridor Gedung SAW dan Pascasarjana lantai 9. Sistem menggunakan sensor PIR untuk mendeteksi pergerakan manusia dan sensor BH1750 untuk mengukur intensitas cahaya sekitar. Kondisi maket fisik terhubung dengan Digital Twin pada Unity melalui ESP32-S3 dan protokol MQTT, sehingga pengguna dapat memantau serta mengendalikan pencahayaan secara real-time.',
+        solution: 'Sistem dikembangkan dengan menggabungkan perangkat keras IoT dan lingkungan virtual 3D. ESP32-S3 bertugas membaca sensor dan mengendalikan lampu LED pada maket, lalu data sensor dan status lampu dikomunikasikan dengan Unity melalui MQTT. Pada sisi virtual, Unity menyediakan dashboard untuk monitoring, kontrol pencahayaan, simulasi sensor, pengaturan suasana lingkungan, serta navigasi interaktif pada model 3D gedung.',
+        features: [
+            'Automated Lighting — Mengendalikan lampu berdasarkan intensitas cahaya dan deteksi pergerakan manusia.',
+            'Manual Control — Mengatur lampu melalui push button pada maket maupun dashboard Unity.',
+            'Real-Time Monitoring — Menampilkan intensitas cahaya, status gerakan, durasi lampu menyala, dan koneksi sistem.',
+            'Digital Twin — Menyinkronkan kondisi maket fisik dengan representasi lingkungan virtual 3D.',
+            'Interactive Dashboard — Menyediakan kontrol ON, OFF, AUTO, simulasi sensor, serta pengaturan suasana siang, sore, dan malam.',
+            '3D Navigation — Mendukung eksplorasi lingkungan melalui mode First Person, Third-Person Drone, dan kontrol kamera orbit 360°.'
+        ],
+        tags: ['Unity', 'C#', 'ESP32-S3', 'Arduino IDE', 'C++', 'MQTT', 'Blender', 'BH1750', 'PIR HC-SR501'],
+        extraSectionLabel: '// Peran & Dampak',
+        extraSectionTitle: 'Kontribusi Saya',
+        contributions: [
+            'Pengembangan lingkungan virtual 3D dan dashboard interaktif menggunakan Unity.',
+            'Implementasi fitur monitoring, kontrol pencahayaan, dan navigasi lingkungan virtual.',
+            'Pengerjaan teknis serta integrasi sistem Digital Twin dengan perangkat IoT melalui MQTT.'
+        ],
+        liveUrl: 'https://youtube.com/shorts/zxx_3S9B2bQ',
+        liveLabel: 'Tonton Video',
+        repoUrl: 'https://github.com/FarrelDioImansyah/digitaltwin_smartlighting',
+        en: {
+            title: 'Smart Lighting Management',
+            em: 'Management',
+            titlePrefix: 'Smart Lighting',
+            metaLabel: 'IoT • Digital Twin • Unity Development',
+            category: 'Internet of Things • Digital Twin • Interactive 3D • Smart Environment',
+            role: 'Unity Developer & Technical Team — Team of 5',
+            timeline: '2026',
+            status: 'Functional Prototype',
+            summary: 'An IoT-powered smart lighting system integrating a physical scale model of the SAW Building and PENS Postgraduate 9th-floor corridor with a real-time 3D Digital Twin in Unity, supporting automated and manual control via an interactive dashboard.',
+            overview: 'Smart Lighting Management manages corridor lighting across the physical scale model of PENS SAW and Postgraduate 9th floor. Using PIR motion sensors and a BH1750 ambient light sensor wired to an ESP32-S3, physical states stay synchronized with a Unity 3D Digital Twin over MQTT for real-time monitoring and control.',
+            solution: 'Combines embedded IoT hardware with an interactive 3D environment. The ESP32-S3 reads sensor values, drives corridor LEDs, and exchanges telemetry and lamp states with Unity via MQTT, where an interactive dashboard handles monitoring, sensor simulation, time-of-day ambiance, and 3D navigation.',
+            features: [
+                'Automated Lighting — Controls corridor lights dynamically based on ambient lux levels and human motion detection.',
+                'Manual Control — Operates lighting from physical push buttons on the scale model or the Unity dashboard.',
+                'Real-Time Monitoring — Displays light intensity, motion status, lamp-on duration, and MQTT connection health.',
+                'Digital Twin — Synchronizes physical scale-model states seamlessly with the 3D virtual building.',
+                'Interactive Dashboard — Provides ON, OFF, AUTO modes, sensor simulation toggles, and day/afternoon/night ambiance presets.',
+                '3D Navigation — Supports exploring the building in First Person walk mode, Third-Person Drone mode, and 360° orbit camera.'
+            ],
+            extraSectionLabel: '// Role & Impact',
+            extraSectionTitle: 'My Contribution',
+            contributions: [
+                'Developed the 3D virtual environment and interactive monitoring dashboard in Unity.',
+                'Implemented real-time telemetry UI, lighting control states, and 3D camera navigation modes.',
+                'Handled technical integration connecting the Unity Digital Twin to the ESP32-S3 IoT hardware over MQTT.'
+            ],
+            liveLabel: 'Watch Video'
+        }
     },
     'tari-topeng-kembar': {
         id: 'tari-topeng-kembar',
@@ -250,6 +456,25 @@ window.PROJECTS_DATA = {
         ],
         tags: ['Ren\'Py', 'Python', 'HTML5', 'Game Development', 'Puzzle Design', 'Interactive Storytelling'],
         liveUrl: 'https://dizrelx.itch.io/asal-usul-tari-topeng-kembar-dari-lumajang',
-        repoUrl: 'https://github.com/FarrelDioImansyah/VisualNovelTariTopengKembar'
+        repoUrl: 'https://github.com/FarrelDioImansyah/VisualNovelTariTopengKembar',
+        en: {
+            title: 'The Origin of Tari Topeng Kembar from Lumajang',
+            em: 'from Lumajang',
+            titlePrefix: 'Origin of Tari Topeng Kembar',
+            category: 'Game Development & Interactive Storytelling',
+            role: 'Game Developer',
+            timeline: '2025',
+            status: 'Published on itch.io (HTML5)',
+            summary: 'An interactive educational game telling the cultural origin story of Tari Topeng Kembar from Lumajang, built with Ren\'Py combining branching narrative and engaging puzzles.',
+            overview: 'Created to introduce the heritage and cultural values of Lumajang\'s Tari Topeng Kembar through interactive digital play. Players follow the narrative while solving integrated puzzles, playable directly in the browser on itch.io.',
+            solution: 'Built in Ren\'Py for dialogue flow, interactive choices, and puzzle mechanics that encourage players to actively engage with the cultural story.',
+            features: [
+                'Educational game celebrating Lumajang\'s Tari Topeng Kembar heritage',
+                'Interactive storytelling presenting local cultural narratives',
+                'Story-integrated puzzle mechanics',
+                'Built with Ren\'Py and Python',
+                'Published on itch.io with playable HTML5 support'
+            ]
+        }
     }
 };

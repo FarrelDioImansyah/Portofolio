@@ -27,6 +27,7 @@
     const portalMessage = document.getElementById('portalMessage');
     const appContainer = document.querySelector('.app-container');
     const btnReturn3D = document.getElementById('btnReturn3D');
+    const btnSkip3D = document.getElementById('btnSkip3D');
     const musicPill = document.getElementById('musicPill');
     const musicToggleBtn = document.getElementById('musicToggleBtn');
     const musicPillLabel = document.getElementById('musicPillLabel');
@@ -80,7 +81,11 @@
         clearSessionFlags();
     }
 
-    const shouldSkipInitial3D = hasSkipParam || (!isManualReload && (
+    const prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const isCoarsePointer = Boolean(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
+    const isMobileEntry = isCoarsePointer || window.innerWidth <= 860;
+
+    const shouldSkipInitial3D = isMobileEntry || hasSkipParam || (!isManualReload && (
         document.documentElement.classList.contains('skip-3d-entry') ||
         getSessionFlag('portoEntered3D') === '1' ||
         /\/(projects|about|contact|project-detail)(\.html)?/i.test(document.referrer || '') ||
@@ -88,8 +93,6 @@
     ));
 
     // --- Shared Outer State (Zero Three.js execution when skipped!) ---
-    const prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const isCoarsePointer = Boolean(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
     let is3DMode = false;
     let isTransitioning = false;
     let isCameraAnimating = false;
@@ -273,6 +276,9 @@
         musicPill.classList.toggle('is-playing', isMusicPlaying);
         musicPill.classList.toggle('is-awaiting', !isMusicPlaying && awaitingAutoplayUnlock);
         musicPill.classList.toggle('is-3d-night', is3DMode && current3DTimeKey === 'malam');
+        if (btnSkip3D) {
+            btnSkip3D.classList.toggle('is-3d-night', is3DMode && current3DTimeKey === 'malam');
+        }
 
         if (musicToggleBtn) {
             musicToggleBtn.setAttribute('aria-pressed', String(isMusicPlaying));
@@ -577,6 +583,18 @@
         }
     }, true);
 
+    if (btnSkip3D) {
+        btnSkip3D.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isTransitioning) return;
+            if (env3dLoader) {
+                env3dLoader.classList.add('is-loaded');
+            }
+            showPortfolioState('home');
+            window.dispatchEvent(new CustomEvent('portfolio:entered', { detail: { view: 'home' } }));
+        });
+    }
+
     if (btnReturn3D) {
         btnReturn3D.addEventListener('click', () => {
             if (isTransitioning) return;
@@ -648,11 +666,14 @@
     scene.background = new THREE.Color(0xa9daf2);
     scene.fog = new THREE.FogExp2(0xe4f2f7, 0.0135);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const isMobileDevice = isCoarsePointer || window.innerWidth <= 860;
+    const renderer = new THREE.WebGLRenderer({ antialias: !isMobileDevice, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.0 : 1.25));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
@@ -995,8 +1016,9 @@
     sunLight.position.set(14, 18, 12);
     sunLight.target.position.set(0, 1.5, 0);
     sunLight.castShadow = true;
-    sunLight.shadow.mapSize.width = 2048;
-    sunLight.shadow.mapSize.height = 2048;
+    const shadowRes = isMobileDevice ? 512 : 1024;
+    sunLight.shadow.mapSize.width = shadowRes;
+    sunLight.shadow.mapSize.height = shadowRes;
     sunLight.shadow.camera.left = -16;
     sunLight.shadow.camera.right = 16;
     sunLight.shadow.camera.top = 16;
@@ -1005,7 +1027,7 @@
     sunLight.shadow.camera.far = 55;
     sunLight.shadow.bias = -0.0004;
     sunLight.shadow.normalBias = 0.045;
-    sunLight.shadow.radius = 4;
+    sunLight.shadow.radius = 2;
     scene.add(sunLight);
     scene.add(sunLight.target);
 
@@ -1131,19 +1153,16 @@
     }
 
     const grassGeo = createGrassBladeGeometry();
-    const grassMat = new THREE.MeshStandardMaterial({
+    const grassMat = new THREE.MeshLambertMaterial({
         color: 0xffffff,
         vertexColors: true,
-        roughness: 0.84,
-        metalness: 0.0,
-        envMapIntensity: 0.28,
         side: THREE.DoubleSide
     });
     applyWindSway(grassMat, 1.0);
 
-    const GRASS_COUNT = 16000;
+    const GRASS_COUNT = isMobileDevice ? 2200 : 5500;
     const grassMesh = new THREE.InstancedMesh(grassGeo, grassMat, GRASS_COUNT);
-    grassMesh.receiveShadow = true;
+    grassMesh.receiveShadow = false;
     grassMesh.castShadow = false;
     grassMesh.frustumCulled = false;
     grassMesh.raycast = () => {};
@@ -1317,39 +1336,30 @@
     const petalGeo = createFlowerHeadGeometry();
     const centerGeo = createFlowerCenterGeometry();
 
-    const stemMat = new THREE.MeshStandardMaterial({
+    const stemMat = new THREE.MeshLambertMaterial({
         color: 0x6f9e64,
-        vertexColors: true,
-        roughness: 0.85,
-        metalness: 0.0,
-        envMapIntensity: 0.2
+        vertexColors: true
     });
-    const petalMat = new THREE.MeshStandardMaterial({
+    const petalMat = new THREE.MeshLambertMaterial({
         color: 0xffffff,
         vertexColors: true,
-        roughness: 0.72,
-        metalness: 0.0,
-        envMapIntensity: 0.25,
         side: THREE.DoubleSide
     });
-    const centerMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        roughness: 0.8,
-        metalness: 0.0,
-        envMapIntensity: 0.2
+    const centerMat = new THREE.MeshLambertMaterial({
+        color: 0xffffff
     });
 
     applyWindSway(stemMat, 1.15);
     applyWindSway(petalMat, 1.15);
     applyWindSway(centerMat, 1.15);
 
-    const FLOWER_COUNT = 2600;
+    const FLOWER_COUNT = isMobileDevice ? 350 : 900;
     const stemMesh = new THREE.InstancedMesh(stemGeo, stemMat, FLOWER_COUNT);
     const petalMesh = new THREE.InstancedMesh(petalGeo, petalMat, FLOWER_COUNT);
     const centerMesh = new THREE.InstancedMesh(centerGeo, centerMat, FLOWER_COUNT);
 
     [stemMesh, petalMesh, centerMesh].forEach(mesh => {
-        mesh.receiveShadow = true;
+        mesh.receiveShadow = false;
         mesh.castShadow = false;
         mesh.frustumCulled = false;
         mesh.raycast = () => {};
@@ -1724,6 +1734,7 @@
         sunLight.color.copy(timeFromState.sunColor).lerp(timeToPreset.sunColor, e);
         sunLight.intensity = THREE.MathUtils.lerp(timeFromState.sunIntensity, timeToPreset.sunIntensity, e);
         sunLight.position.copy(timeFromState.sunPos).lerp(timeToPreset.sunPos, e);
+        renderer.shadowMap.needsUpdate = true;
         deskGlowLight.color.copy(timeFromState.deskGlowColor).lerp(timeToPreset.deskGlowColor, e);
         if (!isTransitioning) {
             deskGlowLight.intensity = THREE.MathUtils.lerp(timeFromState.deskGlowIntensity, timeToPreset.deskGlowIntensity, e);
@@ -3376,50 +3387,33 @@
         if (env3dLoader) {
             env3dLoader.classList.add('is-loaded');
         }
+        if (!is3DMode) return;
         showMusicPill();
         tryAutoplayMusic();
     }
 
     function fixExportedSceneNodes(root) {
         const directChildren = root.children.slice();
-        let backFabricNode = null;
+        const droppedNodeNames = new Set([
+            'wheelbase',
+            'seating',
+            'seatbolts',
+            'backrest',
+            'backrest001',
+            'backbolts',
+            'backfabric'
+        ]);
 
         directChildren.forEach((node) => {
             const n = normName(node.name);
-            if (n === 'backfabric') {
-                backFabricNode = node;
-            }
             const isDefaultMat = !node.material || (
                 !Array.isArray(node.material) &&
                 (!node.material.name || node.material.name === 'DefaultMaterial')
             );
-            if (n === 'cube001' && Math.hypot(node.position.x, node.position.z) < 0.1 && isDefaultMat) {
+            if (droppedNodeNames.has(n) || (n === 'cube001' && Math.hypot(node.position.x, node.position.z) < 0.1 && isDefaultMat)) {
                 root.remove(node);
             }
         });
-
-        // Re-align chair parts locked at origin by 1-frame Blender actions with displaced Back fabric
-        if (backFabricNode && Math.hypot(backFabricNode.position.x, backFabricNode.position.z) > 0.25) {
-            const detachedParts = [];
-            root.children.forEach((node) => {
-                const n = normName(node.name);
-                if (
-                    (n === 'wheelbase' || n === 'seating' || n === 'backrest') &&
-                    Math.hypot(node.position.x, node.position.z) < 0.08
-                ) {
-                    detachedParts.push(node);
-                }
-            });
-
-            if (detachedParts.length > 0) {
-                const chairPivot = new THREE.Group();
-                chairPivot.name = 'ChairAutoAlignPivot';
-                chairPivot.position.set(backFabricNode.position.x, 0, backFabricNode.position.z);
-                chairPivot.quaternion.copy(backFabricNode.quaternion);
-                root.add(chairPivot);
-                detachedParts.forEach((part) => chairPivot.add(part));
-            }
-        }
     }
 
     function loadCustomModel(path) {
@@ -3552,12 +3546,15 @@
                         vrMeshes.push(child);
                         interactiveTargets.push(child);
                     } else if (selfNorm === 'cup1' || parentNorm === 'cup1') {
-                        child.castShadow = true;
+                        child.castShadow = false;
                         child.receiveShadow = true;
                         cupMeshes.push(child);
                     } else if (selfNorm === 'keyboard') {
                         child.castShadow = false;
                         child.receiveShadow = false;
+                    } else if (selfNorm === 'keyboard001' || selfNorm === 'plate' || selfNorm === 'spoon1') {
+                        child.castShadow = false;
+                        child.receiveShadow = true;
                     } else {
                         child.castShadow = true;
                         child.receiveShadow = true;
@@ -3566,6 +3563,7 @@
 
                 modelGroup.add(customModel);
                 modelGroup.updateMatrixWorld(true);
+                renderer.shadowMap.needsUpdate = true;
 
                 const anchorSource = headsetOnlyMeshes.length ? headsetOnlyMeshes : headsetMeshes;
                 if (anchorSource.length > 0) {
@@ -3598,7 +3596,7 @@
                     }
                 }
 
-                console.log('✅ Model Deskv2.glb dimuat. Layar terdeteksi:', screenMeshes.map(m => m.userData.screenName));
+                console.log('✅ Model Deskv3.glb dimuat. Layar terdeteksi:', screenMeshes.map(m => m.userData.screenName));
                 updateLoaderProgress(100, '3D Workspace siap!');
                 requestAnimationFrame(() => requestAnimationFrame(hideLoaderScreen));
             },
@@ -3615,19 +3613,19 @@
                     }
                 } else if (xhr.loaded > 0) {
                     const loadedMB = (xhr.loaded / (1024 * 1024)).toFixed(1);
-                    const approxPct = Math.min(90, Math.round((xhr.loaded / (80 * 1024 * 1024)) * 90));
+                    const approxPct = Math.min(90, Math.round((xhr.loaded / (7 * 1024 * 1024)) * 90));
                     updateLoaderProgress(approxPct, `Mengunduh 3D Workspace (${loadedMB} MB)...`);
                 }
             },
             (err) => {
                 updateLoaderProgress(0, 'Gagal memuat model 3D. Silakan muat ulang halaman.');
-                console.error('Gagal memuat Asset/Deskv2.glb:', err);
+                console.error('Gagal memuat Asset/Deskv3.glb:', err);
             }
         );
     }
 
     updateLoaderProgress(0, 'Menyiapkan 3D Workspace...');
-    loadCustomModel('Asset/Deskv2.glb');
+    loadCustomModel('Asset/Deskv3.glb?v=decimated');
 
     updateHeadsetVisualState = (isHovered, elapsedTime) => {
         const targetIntensity = isHovered
@@ -3655,6 +3653,8 @@
     // ============================================
     const raycaster = new THREE.Raycaster();
     const mouseVec = new THREE.Vector2(-999, -999);
+    let pointerDirty = false;
+    let lastHoverRayAt = 0;
 
     let mouseX = 0;
     let mouseY = 0;
@@ -3689,6 +3689,7 @@
 
         mouseX = (clientX - window.innerWidth / 2) / (window.innerWidth / 2);
         mouseY = (clientY - window.innerHeight / 2) / (window.innerHeight / 2);
+        if (!isDragging) pointerDirty = true;
 
         if (isDragging) {
             const deltaX = clientX - prevPointerX;
@@ -4018,7 +4019,9 @@
                 camera.updateProjectionMatrix();
                 is3DMode = true;
                 isCameraAnimating = false;
+                syncMusicUI();
                 clock.start();
+                startAnimLoop();
                 if (portalTransition) portalTransition.classList.add('is-lifting');
                 schedulePortal(() => {
                     resetPortalLayer();
@@ -4049,7 +4052,9 @@
 
             is3DMode = true;
             isCameraAnimating = true;
+            syncMusicUI();
             clock.start();
+            startAnimLoop();
 
             const curLookVec = screenCenter.clone();
             const pullStart = performance.now();
@@ -4140,6 +4145,13 @@
 
     // --- Animation Loop ---
     const clock = new THREE.Clock();
+    let animRafId = 0;
+
+    function startAnimLoop() {
+        if (!animRafId) {
+            animRafId = requestAnimationFrame(animate);
+        }
+    }
 
     function updateScreenHoverVisual(mesh, hovered) {
         if (!mesh) return;
@@ -4168,9 +4180,11 @@
     }
 
     function animate() {
-        requestAnimationFrame(animate);
-
-        if (!is3DMode && !isCameraAnimating) return;
+        if (!is3DMode && !isCameraAnimating) {
+            animRafId = 0;
+            return;
+        }
+        animRafId = requestAnimationFrame(animate);
 
         const delta = Math.min(clock.getDelta(), 0.05);
         const elapsed = clock.elapsedTime;
@@ -4235,8 +4249,11 @@
             camera.lookAt(0, currentLookY, 0);
         }
 
-        // 4. Raycasting for interactive screens, headset & VR hover highlight
-        if (!isTransitioning && is3DMode) {
+        // 4. Raycasting for interactive screens, headset & VR hover highlight (throttled & pointer-dirty)
+        const nowMs = performance.now();
+        if (!isTransitioning && is3DMode && !isCoarsePointer && !isDragging && pointerDirty && (nowMs - lastHoverRayAt >= 75)) {
+            pointerDirty = false;
+            lastHoverRayAt = nowMs;
             raycaster.setFromCamera(mouseVec, camera);
             const hits = raycaster.intersectObjects(interactiveTargets, true);
 
@@ -4267,7 +4284,7 @@
         renderer.render(scene, camera);
     }
 
-    animate();
+    startAnimLoop();
     }
 
     if (shouldSkipInitial3D) {
