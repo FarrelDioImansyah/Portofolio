@@ -92,6 +92,13 @@
         navType === 'back_forward'
     ));
 
+    const isReturningToPortfolio = hasSkipParam || (!isManualReload && (
+        getSessionFlag('portoEntered3D') === '1' ||
+        /\/(projects|about|contact|project-detail)(\.html)?/i.test(document.referrer || '') ||
+        navType === 'back_forward'
+    ));
+    const shouldPlayMobileWelcome = isMobileEntry && !isReturningToPortfolio;
+
     // --- Shared Outer State (Zero Three.js execution when skipped!) ---
     let is3DMode = false;
     let isTransitioning = false;
@@ -160,6 +167,7 @@
         if (musicPill) {
             musicPill.classList.remove('is-portal-hidden');
         }
+        document.documentElement.classList.remove('mobile-welcome-entry');
         document.body.classList.remove('portal-staging', 'portal-revealing');
         syncMusicUI();
     }
@@ -478,7 +486,7 @@
         musicNextBtn.addEventListener('click', nextLocalTrack);
     }
 
-    function activatePortfolioView(viewId) {
+    function activatePortfolioView(viewId, instant) {
         if (!viewId) return;
         const viewIndexMap = { profile: 0, home: 1, project: 2, contact: 3 };
         const applyView = () => {
@@ -502,7 +510,7 @@
             } else {
                 const targetEl = document.getElementById(viewId);
                 if (targetEl) {
-                    targetEl.scrollIntoView({ behavior: 'smooth' });
+                    targetEl.scrollIntoView({ behavior: instant ? 'auto' : 'smooth' });
                 }
             }
         };
@@ -553,7 +561,7 @@
         }
 
         if (preferredView) {
-            activatePortfolioView(preferredView);
+            activatePortfolioView(preferredView, Boolean(opts.instantScroll));
         }
 
         showMusicPill();
@@ -564,6 +572,71 @@
         requestAnimationFrame(() => {
             document.documentElement.classList.remove('skip-3d-entry');
         });
+    }
+
+    function playMobileWelcomeSequence(preferredView) {
+        if (!portalTransition) {
+            document.documentElement.classList.remove('mobile-welcome-entry');
+            showPortfolioState(preferredView);
+            return;
+        }
+
+        resetPortalLayer();
+        isTransitioning = true;
+
+        showPortfolioState(preferredView, {
+            keepTransitionLock: true,
+            deferReturnButton: true,
+            stagePortalReveal: true,
+            instantScroll: true
+        });
+
+        if (musicPill) {
+            musicPill.classList.add('is-portal-hidden');
+        }
+
+        portalTransition.classList.add('is-active', 'is-blooming');
+        if (portalWash) {
+            portalWash.style.opacity = '1';
+        }
+        if (portalBloom) {
+            portalBloom.style.opacity = '0.52';
+            portalBloom.style.transform = 'scale(1.12)';
+        }
+
+        document.documentElement.classList.remove('mobile-welcome-entry');
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                portalTransition.classList.add('is-message-visible');
+            });
+        });
+
+        const messageHoldMs = prefersReducedMotion ? 550 : 1250;
+        schedulePortal(() => {
+            portalTransition.classList.add('is-message-leaving');
+
+            schedulePortal(() => {
+                document.body.classList.remove('portal-staging');
+                void document.body.offsetWidth;
+                document.body.classList.add('portal-revealing');
+                window.dispatchEvent(new CustomEvent('portfolio:entered', { detail: { view: preferredView || 'home' } }));
+
+                portalTransition.classList.add('is-lifting');
+                if (btnReturn3D) {
+                    btnReturn3D.classList.add('is-visible');
+                }
+                if (musicPill) {
+                    musicPill.classList.remove('is-portal-hidden');
+                }
+                tryAutoplayMusic();
+
+                schedulePortal(() => {
+                    resetPortalLayer();
+                    isTransitioning = false;
+                }, 720);
+            }, 320);
+        }, messageHoldMs);
     }
 
     // Isolate wheel & arrow keys in 3D mode so js/main.js does not push history behind the overlay
@@ -4288,7 +4361,12 @@
     }
 
     if (shouldSkipInitial3D) {
-        showPortfolioState(!window.location.hash ? (getSessionFlag('portoReturnView') || 'home') : '');
+        const initialView = !window.location.hash ? (getSessionFlag('portoReturnView') || 'home') : '';
+        if (shouldPlayMobileWelcome) {
+            playMobileWelcomeSequence(initialView);
+        } else {
+            showPortfolioState(initialView);
+        }
     } else {
         boot3DWorkspace();
     }

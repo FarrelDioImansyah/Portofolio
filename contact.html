@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=18">
+    <link rel="stylesheet" href="css/style.css?v=19">
     <link rel="stylesheet" href="css/pages.css?v=15">
     <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -174,55 +174,69 @@
                     statusEl.textContent = t('contact.sendingBtn', 'Sending...');
                 }
 
+                const mailtoHref = 'mailto:farel4574@gmail.com?subject=' +
+                    encodeURIComponent(subject) +
+                    '&body=' +
+                    encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+
+                const showFallbackError = function (prefixText) {
+                    if (!statusEl) return;
+                    statusEl.hidden = false;
+                    statusEl.className = 'contact-status is-error';
+                    statusEl.textContent = '';
+                    statusEl.appendChild(document.createTextNode(prefixText));
+                    const fallbackLink = document.createElement('a');
+                    fallbackLink.href = mailtoHref;
+                    fallbackLink.textContent = t('contact.errorLink', 'open your email app instead');
+                    statusEl.appendChild(fallbackLink);
+                    statusEl.appendChild(document.createTextNode('.'));
+                };
+
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 12000) : null;
+
                 try {
+                    const formData = new FormData();
+                    formData.append('name', name);
+                    formData.append('email', email);
+                    formData.append('subject', subject);
+                    formData.append('message', message);
+                    formData.append('_subject', '[Portfolio] ' + subject);
+                    formData.append('_template', 'table');
+                    formData.append('_captcha', 'false');
+
                     const res = await fetch('https://formsubmit.co/ajax/farel4574@gmail.com', {
                         method: 'POST',
                         headers: {
-                            'Content-Type': 'application/json',
                             'Accept': 'application/json'
                         },
-                        body: JSON.stringify({
-                            name: name,
-                            email: email,
-                            subject: subject,
-                            message: message,
-                            _subject: '[Portfolio] ' + subject,
-                            _template: 'table',
-                            _captcha: 'false'
-                        })
+                        body: formData,
+                        signal: controller ? controller.signal : undefined
                     });
 
                     let data = null;
                     try { data = await res.json(); } catch (err) {}
 
-                    if (res.ok && (!data || data.success !== 'false')) {
+                    if (res.ok && data && (data.success === 'true' || data.success === true)) {
                         if (statusEl) {
                             statusEl.hidden = false;
                             statusEl.className = 'contact-status is-success';
                             statusEl.textContent = t('contact.successMsg', 'Message sent! Thank you for reaching out — I will get back to you soon.');
                         }
                         form.reset();
+                    } else if (data && data.message && /activat|confirm/i.test(data.message)) {
+                        const isId = window.PortfolioI18n && window.PortfolioI18n.getLang() === 'id';
+                        const activateMsg = isId
+                            ? 'Form perlu aktivasi sekali di email farel4574@gmail.com (cek Inbox/Spam). Sementara bisa '
+                            : 'Form needs one-time activation at farel4574@gmail.com (check Inbox/Spam). Meanwhile you can ';
+                        showFallbackError(activateMsg);
                     } else {
                         throw new Error('Submit failed');
                     }
                 } catch (err) {
-                    const mailtoHref = 'mailto:farel4574@gmail.com?subject=' +
-                        encodeURIComponent(subject) +
-                        '&body=' +
-                        encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
-
-                    if (statusEl) {
-                        statusEl.hidden = false;
-                        statusEl.className = 'contact-status is-error';
-                        statusEl.textContent = '';
-                        statusEl.appendChild(document.createTextNode(t('contact.errorPrefix', 'Could not send directly right now. You can ')));
-                        const fallbackLink = document.createElement('a');
-                        fallbackLink.href = mailtoHref;
-                        fallbackLink.textContent = t('contact.errorLink', 'open your email app instead');
-                        statusEl.appendChild(fallbackLink);
-                        statusEl.appendChild(document.createTextNode('.'));
-                    }
+                    showFallbackError(t('contact.errorPrefix', 'Could not send directly right now. You can '));
                 } finally {
+                    if (timeoutId) clearTimeout(timeoutId);
                     if (submitBtn) submitBtn.disabled = false;
                     if (submitLabel) submitLabel.textContent = t('contact.submitBtn', 'Send Message');
                 }

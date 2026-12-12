@@ -777,31 +777,6 @@ a {
 }
 
 /* ============================================
-   SMOOTH PAGE TRANSITION (View Transitions API)
-   ============================================ */
-@view-transition {
-    navigation: auto;
-}
-
-::view-transition-old(root) {
-    animation: vtFadeOut 0.22s ease both;
-}
-
-::view-transition-new(root) {
-    animation: vtFadeIn 0.34s var(--ease-wheel) both;
-}
-
-@keyframes vtFadeOut {
-    from { opacity: 1; }
-    to { opacity: 0; }
-}
-
-@keyframes vtFadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* ============================================
    SCROLL PROGRESS BAR & BACK TO TOP
    ============================================ */
 .scroll-progress-bar {

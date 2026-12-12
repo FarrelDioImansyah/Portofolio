@@ -14,22 +14,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=18">
+    <link rel="stylesheet" href="css/style.css?v=19">
     <style>
         html.skip-3d-entry .env3d-overlay { display: none !important; }
         html.skip-3d-entry .btn-return-3d { opacity: 1 !important; visibility: visible !important; transform: none !important; transition: none !important; }
+        html.mobile-welcome-entry .portal-transition { opacity: 1; visibility: visible; }
+        html.mobile-welcome-entry .portal-wash { opacity: 1; }
     </style>
     <script>
         (function () {
             try {
+                var savedTheme = localStorage.getItem('portfolio-theme');
+                if (savedTheme === 'dark' || savedTheme === 'light') {
+                    document.documentElement.setAttribute('data-theme', savedTheme);
+                }
                 var isMobileEntry = (window.innerWidth <= 860) || Boolean(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
                 var hasSkipParam = (window.location.search || '').indexOf('skip3d=1') !== -1;
                 var navEntries = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
                 var navType = navEntries.length ? navEntries[0].type : '';
                 var entered = sessionStorage.getItem('portoEntered3D') === '1';
                 var fromSubpage = /\/(projects|about|contact|project-detail)(\.html)?/i.test(document.referrer || '');
-                if (isMobileEntry || hasSkipParam || (navType !== 'reload' && (entered || fromSubpage || navType === 'back_forward'))) {
+                var isReturningToPortfolio = hasSkipParam || (navType !== 'reload' && (entered || fromSubpage || navType === 'back_forward'));
+                if (isMobileEntry || isReturningToPortfolio) {
                     document.documentElement.classList.add('skip-3d-entry');
+                }
+                if (isMobileEntry && !isReturningToPortfolio) {
+                    document.documentElement.classList.add('mobile-welcome-entry');
                 }
             } catch (e) {}
         })();
@@ -252,6 +262,6 @@
     <script src="js/i18n.js?v=4"></script>
     <script src="js/main.js?v=12"></script>
     <script src="js/ui-polish.js?v=16"></script>
-    <script src="js/workspace-3d.js?v=22"></script>
+    <script src="js/workspace-3d.js?v=23"></script>
 </body>
 </html>
